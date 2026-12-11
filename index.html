@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP Hero HQ — LearnProfessional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#fff8e8;--ink:#0b1026;--ink2:#2a3150;--muted:#5b6283;--faint:#9aa0b8;--line:#0b1026;--line2:#efe6cf;
+ --y:#ffd60a;--coral:#ff4d6d;--teal:#00c2a8;--night:#0b1026;--night2:#1b2350;
+ --brand:#5b5bf7;--brand-soft:#e9e9ff;--ok:#159947;--ok-soft:#d9f9e4;--warn:#b25f00;--warn-soft:#fff1c2;--bad:#e11d48;--bad-soft:#ffe1e7;
+ --r:16px;--sh:5px 5px 0 var(--ink);--sh2:8px 8px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow-x:hidden;font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background-color:var(--paper);background-image:radial-gradient(rgba(11,16,38,.09) 1.2px,transparent 1.7px);background-size:16px 16px;-webkit-font-smoothing:antialiased}
+.bang,#top h1,.card h3,.sec h2,.pbhero h2,.mh h3,.xpv,.lbl{font-family:Bangers,Impact,"Arial Black",sans-serif;font-weight:400;letter-spacing:.05em}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand);text-decoration:none;font-weight:600}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{display:flex;min-height:100vh}
+/* ---------- sidebar ---------- */
+#side{width:266px;flex:none;background:var(--night);color:#d6daf7;border-right:3px solid var(--ink);padding:18px 14px 0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:3px;overflow-y:auto;overflow-x:hidden}
+#side>*{position:relative;z-index:1}
+#side>svg.city{position:absolute;left:0;bottom:0;width:100%;height:150px;z-index:0;pointer-events:none}
+.logo{display:flex;align-items:center;gap:12px;padding:4px 6px 18px}
+.mark{width:48px;height:48px;border-radius:13px;background:var(--y);color:var(--ink);display:grid;place-items:center;font-family:Bangers,Impact,sans-serif;font-size:24px;letter-spacing:.04em;border:3px solid #fff;box-shadow:4px 4px 0 var(--coral);transform:rotate(-7deg);flex:none}
+.logo b{display:block;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.07em;color:#fff;line-height:1;text-shadow:2px 2px 0 var(--coral)}
+.logo span{font-size:11.5px;color:#9ea6d8}
+.nl{font-size:11px;font-weight:800;color:#7d86c2;text-transform:uppercase;letter-spacing:.14em;padding:16px 12px 6px}
+.nav{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;color:#d6daf7;font-weight:600;cursor:pointer;border:2.5px solid transparent;transition:background .15s,transform .12s}
+.nav:hover{background:var(--night2);color:#fff;transform:translateX(2px)}
+.nav.on{background:var(--y);color:var(--ink);border-color:#fff;box-shadow:4px 4px 0 var(--coral);font-weight:800}
+.nav .ct{margin-left:auto;white-space:nowrap;font-size:11.5px;font-weight:800;background:#262f66;color:#fff;border-radius:20px;padding:1px 8px}
+.nav.on .ct{background:var(--ink);color:var(--y)}
+.nav .ct.red{background:var(--coral);color:#fff}
+.pbnav{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:10px;color:#c3c8ee;font-size:13px;cursor:pointer;font-weight:500}
+.pbnav:hover{background:var(--night2);color:#fff}
+.pbnav.on{background:var(--night2);color:#fff;font-weight:700}
+.pbnav .dot{width:11px;height:11px;border:2px solid #fff}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.side-foot{margin:auto 0 158px;padding:12px 14px;border-radius:16px;background:#fff;color:var(--ink);font-size:12.5px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--y);position:relative}
+.side-foot b{display:block;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:18px;letter-spacing:.05em}
+.side-foot:after{content:"";position:absolute;left:30px;bottom:-15px;border-style:solid;border-width:15px 12px 0 0;border-color:#fff transparent transparent;filter:drop-shadow(0 3px 0 var(--ink))}
+/* ---------- top ---------- */
+#main{flex:1;min-width:0}
+#top{position:sticky;top:0;z-index:30;background:rgba(255,248,232,.93);backdrop-filter:blur(8px);display:flex;align-items:center;gap:14px;padding:14px 32px;border-bottom:3px solid transparent}
+#top.sc{border-bottom-color:var(--ink)}
+#top h1{margin:0;font-size:34px;line-height:1;text-shadow:2.5px 2.5px 0 var(--y)}
+#top .sub{font-size:13px;color:var(--muted);font-weight:500}
+.sp{flex:1}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:7px 12px;width:250px;color:var(--muted);box-shadow:3px 3px 0 var(--ink)}
+.search input{border:0;outline:0;background:none;width:100%;color:var(--ink)}
+.viewas{display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:4px 5px 4px 10px;font-size:12px;font-weight:700;color:var(--muted);box-shadow:3px 3px 0 var(--ink)}
+.viewas select{border:2px solid var(--ink);outline:0;background:var(--y);border-radius:8px;padding:4px 8px;font-weight:800;color:var(--ink);cursor:pointer}
+#page{padding:10px 32px 70px;max-width:1460px}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:7px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pri{background:var(--y)}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:10px;box-shadow:2px 2px 0 var(--ink)}
+.btn.sm:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn.ghost{border-color:transparent;background:transparent;box-shadow:none}
+.btn.ghost:hover{background:#fff3c4;transform:none}
+.btn.danger{color:var(--bad)}
+.btn svg.i{width:16px;height:16px}
+.iconbtn{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:2px solid transparent;background:none;cursor:pointer;color:var(--ink2)}
+.iconbtn:hover{background:var(--y);border-color:var(--ink);color:var(--ink)}
+/* ---------- cards ---------- */
+.card{background:#fff;border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.card h3{margin:0;font-size:23px;line-height:1.05}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ch .s{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.sec{margin:36px 0 18px;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.sec h2{margin:0;font-size:32px;line-height:1;text-shadow:2.5px 2.5px 0 var(--y)}
+.sec .s{color:var(--muted);font-size:13px;padding-bottom:3px}
+/* ---------- HQ hero banner ---------- */
+.hero{position:relative;overflow:hidden;border-radius:22px;border:3px solid var(--ink);box-shadow:var(--sh2);min-height:262px;background:linear-gradient(180deg,#0b1026 0%,#1b2360 58%,#43307f 100%);color:#fff;margin-top:8px;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.4px,transparent 1.8px);background-size:12px 12px;pointer-events:none}
+.hero .scene{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:70%}
+.hero .scene .cape{animation:cape 3.2s ease-in-out infinite;transform-origin:0 32px}
+.hero .scene .moon{animation:glow 4s ease-in-out infinite}
+.hero-txt{position:relative;z-index:2;padding:28px 32px;max-width:580px}
+.kicker{display:inline-block;background:var(--coral);color:#fff;border:2.5px solid var(--ink);font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:8px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+.hero h2{font-size:52px;line-height:.95;margin:14px 0;color:var(--y);text-shadow:3px 3px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink)}
+.bubble{position:relative;display:inline-block;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:10px 15px;font-size:14px;font-weight:500;box-shadow:4px 4px 0 var(--ink);max-width:470px}
+.bubble:before{content:"";position:absolute;left:24px;top:-17px;border-style:solid;border-width:0 0 17px 15px;border-color:transparent transparent var(--ink)}
+.bubble:after{content:"";position:absolute;left:27px;top:-10px;border-style:solid;border-width:0 0 11px 10px;border-color:transparent transparent #fff}
+.hero-btns{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+@keyframes cape{0%,100%{transform:skewX(0)}50%{transform:skewX(-6deg) scaleX(1.04)}}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.85}}
+/* ---------- stats ---------- */
+.stat{display:flex;gap:14px;align-items:center}
+.stat .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);flex:none}
+.stat .ic svg.i{width:22px;height:22px}
+.stat .v{font-family:Bangers,Impact,sans-serif;font-size:42px;line-height:1;letter-spacing:.03em}
+.stat .l{font-size:12.5px;color:var(--muted);font-weight:700}
+/* ---------- playbook cards ---------- */
+.pb{display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;padding-top:26px}
+.pb:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--pc);border-bottom:3px solid var(--ink)}
+.pb:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:var(--sh2)}
+.tile{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);flex:none}
+.tile svg.i{width:22px;height:22px}
+.pb .tile{background:var(--pc)!important;color:#fff!important}
+.pb h4{margin:0;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:23px;letter-spacing:.05em;line-height:1.05}
+.pb p{margin:4px 0 0;color:var(--muted);font-size:13px;min-height:39px}
+.pb .ft{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-weight:600;border-top:2px dashed var(--line2);padding-top:12px;margin-top:auto}
+/* ---------- bars / chips / avatars ---------- */
+.bar{height:12px;background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.bar>i{display:block;height:100%;background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px);transition:width .4s}
+.bar.sm{height:10px;margin:5px 0 3px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:20px;white-space:nowrap;border:2px solid var(--ink);background:#fff}
+.chip.g{background:#fff;color:var(--ink)}
+.chip.red{background:var(--bad-soft);color:var(--bad)}
+.chip.amb{background:var(--warn-soft);color:var(--warn)}
+.chip.grn{background:var(--ok-soft);color:var(--ok)}
+.chip.blu{background:var(--brand-soft);color:var(--brand)}
+.chip svg.i{width:13px;height:13px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none;letter-spacing:.02em;border:2.5px solid var(--ink);text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+.av.lg{width:58px;height:58px;font-size:19px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
+.av.sm{width:26px;height:26px;font-size:10px;border-width:2px}
+.avs{display:flex}.avs .av{margin-left:-8px}.avs .av:first-child{margin-left:0}
+.rank{display:inline-block;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:13.5px;letter-spacing:.06em;padding:0 8px;border-radius:7px;border:2px solid var(--ink);vertical-align:middle;line-height:1.5;color:var(--ink)}
+.r-0{background:#e7e9f3}.r-1{background:#bff3e8}.r-2{background:#cfd1ff}.r-3{background:#ffd0dc}.r-4{background:var(--y)}
+/* ---------- lists ---------- */
+.li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:2px dashed var(--line2)}
+.li:last-child{border-bottom:0}
+.li .t{font-weight:700;font-size:13.5px}
+.li .m{font-size:12px;color:var(--muted)}
+.li.click{cursor:pointer;border-radius:12px;padding:10px;margin:0 -10px}
+.li.click:hover{background:#fff6d6}
+.lb .pos{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font-family:Bangers,Impact,sans-serif;font-size:18px;background:#fff;flex:none}
+.lb .pos.gold{background:var(--y);box-shadow:2px 2px 0 var(--ink);transform:rotate(-8deg)}
+.xpv{font-size:28px;white-space:nowrap;line-height:1}
+.xpv small{font-size:14px}
+.empty{text-align:center;padding:34px 20px;color:var(--muted)}
+.empty .eic{width:60px;height:60px;border-radius:16px;background:var(--y);color:var(--ink);display:grid;place-items:center;margin:0 auto 12px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-6deg)}
+.empty b{display:block;color:var(--ink);font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.05em;font-size:22px;margin-bottom:4px}
+/* ---------- board ---------- */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 20px}
+.sel{border:2.5px solid var(--ink);background:#fff;border-radius:11px;padding:7px 10px;font-size:13px;font-weight:700;outline:0;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.sel:focus,.inp:focus{box-shadow:0 0 0 3px var(--y),3px 3px 0 var(--ink)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(265px,1fr));gap:18px;overflow-x:auto;padding:4px 8px 12px 2px}
+.col{background:rgba(255,255,255,.65);border:3px solid var(--ink);border-radius:18px;padding:10px;min-height:460px;box-shadow:var(--sh);transition:background .15s}
+.col.over{background:#fff3c4}
+.colh{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;margin-bottom:14px;background:var(--cc);color:#fff;border:2.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+.colh .bang{font-size:21px;line-height:1.1;text-shadow:1.5px 1.5px 0 var(--ink)}
+.colh .n{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:0 8px;font-weight:800;font-size:12px}
+.colh .iconbtn{color:#fff}
+.tc{background:#fff;border:2.5px solid var(--ink);border-radius:13px;padding:12px 12px 12px 17px;margin-bottom:12px;box-shadow:3px 3px 0 var(--ink);cursor:grab;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}
+.tc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tcc);border-right:2px solid var(--ink)}
+.tc:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:5px 5px 0 var(--ink)}
+.tc.drag{opacity:.4}
+.tc .tt{font-weight:800;font-size:13.5px;line-height:1.35}
+.tc .row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tc .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pdot{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);flex:none}
+/* ---------- playbook detail ---------- */
+.pbhero{border-radius:22px;padding:30px 30px 34px;color:#fff;display:flex;gap:20px;align-items:flex-start;position:relative;overflow:hidden;margin-top:8px;border:3px solid var(--ink);box-shadow:var(--sh2)}
+.pbhero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.25) 1.6px,transparent 2.1px);background-size:13px 13px;pointer-events:none}
+.pbhero>*{position:relative;z-index:2}
+.pbhero .tile{background:#fff;color:var(--ink);width:64px;height:64px;border-width:3px;transform:rotate(-6deg)}
+.pbhero .tile svg.i{width:30px;height:30px}
+.pbhero h2{margin:0 0 10px;font-size:48px;line-height:1;text-shadow:3px 3px 0 var(--ink),-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink)}
+.pbhero p{margin:0;max-width:760px;font-size:14px;line-height:1.6;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:14px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.pbhero .sticker{position:absolute;right:16px;bottom:-26px;width:150px;height:150px;transform:rotate(12deg);z-index:1}
+.sticker svg{width:100%;height:100%}
+.sticker span{position:absolute;inset:0;display:grid;place-items:center;font-family:Bangers,Impact,sans-serif;font-size:20px;letter-spacing:.03em;color:var(--ink);transform:rotate(-14deg);padding:0 24px;line-height:1;text-align:center}
+.tabs{display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap}
+.tab{border:2.5px solid var(--ink);background:#fff;padding:7px 15px;border-radius:12px;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s}
+.tab:hover{transform:translate(-1px,-1px)}
+.tab.on{background:var(--ink);color:var(--y);box-shadow:3px 3px 0 var(--y)}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:16px;padding:14px 0;border-bottom:2px dashed var(--line2)}
+.step:last-child{border-bottom:0}
+.step .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:Bangers,Impact,sans-serif;font-size:20px;flex:none;border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:var(--y)!important;color:var(--ink)!important}
+.step b{display:block;margin-bottom:2px;font-size:14.5px}
+.step span{color:var(--ink2);font-size:13.5px}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dl{list-style:none;margin:0;padding:0}
+.dl li{display:flex;gap:10px;padding:8px 0;font-size:13.5px;color:var(--ink2);border-bottom:2px dashed var(--line2)}
+.dl li:last-child{border-bottom:0}
+.dl li svg.i{margin-top:2px;width:17px;height:17px}
+.kn{border:2.5px solid var(--ink);border-left-width:8px;padding:12px 16px;border-radius:12px;background:#fffbea;margin-bottom:14px;box-shadow:3px 3px 0 var(--ink)}
+.kn b{display:block;margin-bottom:4px;font-size:14.5px}
+.kn div{font-size:13.5px;color:var(--ink2);white-space:pre-line}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:12px;font-weight:800;color:#fff;padding:10px 12px;background:var(--ink);letter-spacing:.03em}
+.tbl td{padding:11px 12px;border-bottom:2px dashed var(--line2);font-size:13.5px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tw{border:2.5px solid var(--ink);border-radius:13px;overflow:hidden;background:#fff}
+.script{background:var(--night);color:#e6e9ff;border:3px solid var(--ink);border-radius:16px;padding:20px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;position:relative;box-shadow:var(--sh)}
+.script .btn{position:absolute;top:12px;right:12px;background:var(--y)}
+.tpl{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2.5px dashed var(--ink);border-radius:13px;margin-bottom:10px;transition:.15s}
+.tpl:hover{border-style:solid;background:#fffbea}
+.tpl .t{font-weight:800;font-size:13.5px}
+.tpl .m{font-size:12px;color:var(--muted);margin-top:2px}
+/* ---------- team ---------- */
+.mc{display:flex;flex-direction:column;gap:14px;transition:transform .15s,box-shadow .15s}
+.mc:hover{transform:translate(-2px,-2px);box-shadow:var(--sh2)}
+.mc .top{display:flex;gap:12px;align-items:center}
+.mc .nm{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.05em;font-size:22px;line-height:1.05}
+.mc .rl{font-size:12.5px;color:var(--muted)}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mstats div{background:#fffbea;border:2px solid var(--ink);border-radius:11px;padding:7px 10px}
+.mstats b{display:block;font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:24px;line-height:1.1}
+.mstats span{font-size:11.5px;color:var(--muted);font-weight:700}
+/* ---------- forms ---------- */
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:12.5px;font-weight:800;color:var(--ink)}
+.inp{border:2.5px solid var(--ink);border-radius:11px;padding:9px 12px;background:#fff;outline:0;width:100%;transition:box-shadow .15s}
+textarea.inp{min-height:90px;resize:vertical;line-height:1.5}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fgrid .full{grid-column:1/-1}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pk{display:flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:30px;padding:4px 13px 4px 4px;cursor:pointer;font-size:13px;font-weight:700;background:#fff;transition:.12s;user-select:none;box-shadow:2px 2px 0 var(--ink)}
+.pk:hover{transform:translate(-1px,-1px)}
+.pk.on{background:var(--y);box-shadow:3px 3px 0 var(--ink)}
+.catpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cp{display:flex;align-items:center;gap:9px;border:2.5px solid var(--ink);border-radius:13px;padding:8px 10px;cursor:pointer;font-size:12.5px;font-weight:800;background:#fff;transition:.12s}
+.cp:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--ink)}
+.cp.on{background:#fffbea;box-shadow:4px 4px 0 currentColor}
+.cp .tile{width:30px;height:30px;border-radius:9px;border-width:2px;box-shadow:none}
+.cp .tile svg.i{width:15px;height:15px}
+.colors{display:flex;gap:9px}
+.sw{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2.5px solid var(--ink)}
+.sw.on{box-shadow:0 0 0 3px var(--y),0 0 0 5.5px var(--ink)}
+/* ---------- modal / drawer ---------- */
+#ov{position:fixed;inset:0;background:rgba(11,16,38,.55);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-start;justify-content:center;padding:44px 16px;overflow:auto}
+#ov.show{display:flex;animation:fade .15s}
+.modal{background:#fff;border:3px solid var(--ink);border-radius:22px;width:700px;max-width:100%;box-shadow:10px 10px 0 var(--ink);animation:pop .22s cubic-bezier(.2,1.4,.4,1)}
+.mh{display:flex;align-items:center;gap:10px;padding:18px 24px 0}
+.mh h3{margin:0;font-size:30px;line-height:1;text-shadow:2px 2px 0 var(--y)}
+.mb{padding:18px 24px}
+.mf{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:2.5px dashed var(--line2);align-items:center}
+.err{color:var(--bad);font-size:12.5px;font-weight:700;margin-right:auto}
+#dw{position:fixed;top:0;right:0;width:570px;max-width:100%;height:100vh;background:#fff;z-index:50;border-left:3px solid var(--ink);box-shadow:-10px 0 0 rgba(11,16,38,.12);transform:translateX(105%);transition:transform .25s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column}
+#dw.show{transform:none}
+#dwbg{position:fixed;inset:0;z-index:45;display:none;background:rgba(11,16,38,.25)}
+#dwbg.show{display:block}
+.dwh{padding:18px 24px 16px;border-bottom:3px solid var(--ink);background-color:var(--y);background-image:radial-gradient(rgba(11,16,38,.12) 1.3px,transparent 1.8px);background-size:12px 12px}
+.dwh .chip{background:#fff}
+.dwb{padding:20px 24px;overflow:auto;flex:1}
+.ttl{font-size:22px;font-weight:800;letter-spacing:-.01em;border:0;outline:0;width:100%;padding:4px 6px;margin-top:8px;border-radius:8px;background:transparent}
+.ttl:focus{background:#fff;box-shadow:0 0 0 2.5px var(--ink)}
+.props{display:grid;grid-template-columns:120px 1fr;gap:10px 12px;align-items:center;margin:4px 0 20px;font-size:13px}
+.props .k{color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px}
+.props .k svg.i{width:15px;height:15px}
+.props select,.props input{border:2px solid var(--ink);background:#fffbea;border-radius:9px;padding:6px 9px;outline:0;font-weight:700;width:100%}
+.ckl{display:flex;flex-direction:column;gap:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:9px;cursor:pointer;font-weight:500}
+.ck:hover{background:#fff6d6}
+.ck .bx{width:20px;height:20px;border-radius:6px;border:2.5px solid var(--ink);flex:none;display:grid;place-items:center;margin-top:0;transition:.15s;color:#fff;background:#fff}
+.ck .bx svg.i{opacity:0}
+.ck.d .bx{background:#22c55e;transform:rotate(-8deg)}
+.ck.d .bx svg.i{opacity:1}
+.ck.d span{text-decoration:line-through;color:var(--faint)}
+.ck .bx svg.i{width:12px;height:12px;stroke-width:3.5}
+.ck .x{margin-left:auto;opacity:0}
+.ck:hover .x{opacity:1}
+.upd{display:flex;gap:10px;margin-bottom:14px}
+.upd .bb{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:9px 12px;font-size:13px;flex:1;box-shadow:2px 2px 0 var(--ink)}
+.upd .bb .w{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.lbl{font-size:20px;color:var(--ink);margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+.lbl .chip{font-family:Inter,sans-serif;letter-spacing:0}
+.howto{border-radius:14px;padding:14px 16px;font-size:13px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.howto ol{margin:6px 0 0;padding-left:18px}
+.howto li{margin:3px 0;color:var(--ink2)}
+/* ---------- my missions ---------- */
+.grp{margin-bottom:24px}
+.mt{display:flex;align-items:center;gap:14px;background:#fff;border:2.5px solid var(--ink);border-radius:15px;padding:13px 16px;margin-bottom:10px;cursor:pointer;transition:transform .12s,box-shadow .12s;box-shadow:3px 3px 0 var(--ink)}
+.mt:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.mt .cb{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ink);flex:none;display:grid;place-items:center;color:#fff;cursor:pointer;transition:.15s;background:#fff}
+.mt .cb svg.i{opacity:0;width:14px;height:14px;stroke-width:3.5}
+.mt .cb:hover{background:var(--y)}
+.mt .cb:hover svg.i{opacity:.5;color:var(--ink)}
+.mt.done .cb{background:#22c55e}
+.mt.done .cb svg.i{opacity:1;color:#fff}
+.mt.done .tt{text-decoration:line-through;color:var(--faint)}
+.mt .tt{font-weight:800;font-size:14px}
+.mt .m{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;margin-top:5px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:3px;box-shadow:2px 2px 0 var(--ink)}
+.seg button{border:0;background:none;padding:6px 13px;border-radius:8px;font-weight:800;font-size:12.5px;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--y)}
+/* ---------- toast & celebration ---------- */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(24px) rotate(-1deg);background:var(--y);color:var(--ink);border:3px solid var(--ink);padding:11px 18px;border-radius:14px;font-weight:800;font-size:13.5px;opacity:0;transition:.25s;z-index:95;display:flex;gap:9px;align-items:center;box-shadow:4px 4px 0 var(--ink)}
+#toast.show{opacity:1;transform:translateX(-50%) rotate(-1deg)}
+#toast svg.i{color:var(--ink)}
+#boom{position:fixed;inset:0;z-index:90;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;background:rgba(11,16,38,.25);overflow:hidden;cursor:pointer}
+#boom.show{opacity:1;visibility:visible}
+#boom .bw{position:relative;width:min(440px,88vw);aspect-ratio:1;animation:boomIn .6s cubic-bezier(.2,1.6,.4,1)}
+#boom .bw svg{width:100%;height:100%;filter:drop-shadow(9px 9px 0 #0b1026);animation:spin 9s linear infinite}
+#boom .bm{position:absolute;inset:0;display:grid;place-content:center;text-align:center;transform:rotate(-7deg)}
+#boom .big{font-family:Bangers,Impact,sans-serif;font-size:clamp(34px,7vw,58px);line-height:.95;letter-spacing:.04em;color:var(--coral);text-shadow:3px 3px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink)}
+#boom .xp{font-family:Bangers,Impact,sans-serif;font-size:28px;letter-spacing:.05em;color:var(--ink);margin-top:8px}
+#boom i{position:absolute;top:-24px;width:11px;height:17px;border:2px solid var(--ink);border-radius:3px;animation:fall 2s ease-in forwards}
+@keyframes boomIn{from{transform:scale(.15) rotate(-40deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{to{top:110vh;transform:rotate(720deg) translateX(40px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@media(max-width:1200px){.g4{grid-template-columns:repeat(2,1fr)}.g21,.g3,.g2{grid-template-columns:1fr}.hero .scene{opacity:.45}}
+@media(max-width:860px){#side{display:none}#top{padding:14px 16px;flex-wrap:wrap}#page{padding:8px 16px 60px}.g4,.dd,.fgrid,.catpick{grid-template-columns:1fr}.search{width:100%}.board{grid-template-columns:repeat(4,85vw)}.hero h2{font-size:38px}.pbhero h2{font-size:36px}.pbhero .sticker{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app">
+ <aside id="side"></aside>
+ <main id="main">
+  <header id="top"></header>
+  <section id="page"></section>
+ </main>
+</div>
+<div id="dwbg"></div>
+<div id="dw"></div>
+<div id="ov"><div class="modal" id="modal"></div></div>
+<div id="toast"></div><div id="boom"></div>
+<input type="file" id="fileIn" accept=".json" style="display:none">
+
+<script>
+"use strict";
+/* ========== helpers ========== */
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ds(new Date());
+const pd=s=>{const p=String(s).split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d);};
+const fmt=s=>{if(!s)return '';const t=today();if(s===t)return 'Today';if(s===addDays(t,1))return 'Tomorrow';if(s===addDays(t,-1))return 'Yesterday';return pd(s).toLocaleDateString('en-IN',{day:'numeric',month:'short'});};
+const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return 'just now';if(m<60)return m+'m ago';const h=Math.round(m/60);if(h<24)return h+'h ago';return Math.round(h/24)+'d ago';};
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+/* ========== icons ========== */
+const IP={
+ dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+ board:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7v8M12 7v4M16 7v10"/>',
+ book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',
+ cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+ brief:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ mega:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+ laptop:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
+ chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
+ video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/>',
+ phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
+ flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+ userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+ alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+ copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+ down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+ up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+ bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ bulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+ thumb:'<path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7V10l4-8a3 3 0 0 1 4 3.9z"/>',
+ ban:'<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>',
+ msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'
+};
+const ic=(n,st)=>'<svg class="i" viewBox="0 0 24 24"'+(st?' style="'+st+'"':'')+'>'+(IP[n]||'')+'</svg>';
+
+/* ========== PLAYBOOKS (knowledge base) ========== */
+const PB=[
+{id:'college',name:'College Outreach',icon:'cap',color:'#5b5bf7',
+ short:'Partner with colleges in Mumbai & MMR to run practical workshops for their students.',
+ why:'Colleges already have three things we need: a concentrated audience of students, established trust, and their own communication channels. One college relationship can introduce us to hundreds of students. But colleges care about employability, placement readiness and reputation — not our revenue. So every pitch must solve THEIR problem first.',
+ steps:[
+  ['Research & build the list','Pick 40 colleges a week across Mumbai, Navi Mumbai, Thane, Kalyan, Dombivli, Panvel, Vasai-Virar, Mira Road, Ambernath, Badlapur, Palghar. Record: name, location, departments, decision-makers, official contacts, website, past collaborations.'],
+  ['Segment the colleges','Mark each A / B / C by stream, student size, accessibility, relevance to our programs and willingness to collaborate. Don\'t treat every college as equally valuable.'],
+  ['Find the right entry point','Don\'t stop at the Placement Officer. Principal, HoD, Faculty coordinator, Industry Interaction Cell, E-Cell, Technical / Creative club coordinators and Internship coordinator are all valid doors.'],
+  ['Send a personalised proposal','Short, professional, focused on THEIR students. Match the offer to the department — never send a software workshop to a fine-arts department.'],
+  ['Follow up in 3–4 days','If no reply, follow up once politely. Still silent? Try a different entry point in the same college with a relevant offer.'],
+  ['Secure a 15-minute meeting','Goal is NOT to close a deal. Understand their placement challenges, student interests, existing training, academic calendar and expectations.'],
+  ['Propose one pilot workshop','Recommend a free 45–90 minute practical session (Experience Lab, masterclass, mini-hackathon, resume & LinkedIn session).'],
+  ['Prepare registration & follow-up','Before the day: official registration form with consent, WhatsApp community link, counsellor slots. No workshop without a follow-up process.'],
+  ['Run it & hand over to counselling','Deliver real value, not a sales pitch. Interested students voluntarily join the community / orientation; the central counselling team handles enrollment.'],
+  ['Send the post-event report','Within 3 days: attendance, what students did, feedback, recommendations for next activity. This is how one workshop becomes a recurring relationship.']],
+ dos:['Personalise every proposal to the department and stream','Respect the academic calendar — avoid exam weeks','Keep one relationship owner per college','Log every interaction and next follow-up date','Offer value first; paid programs are always optional'],
+ donts:['Don\'t ask colleges to buy a big training package on first contact','Don\'t send identical mass emails to hundreds of faculty','Never call paid training a "placement drive" or promise jobs','Don\'t run a workshop without a registration & follow-up plan','Don\'t make unverified claims about student outcomes'],
+ knowledge:[
+  ['Who to pitch what','Principal → institutional collaboration & student development\nTraining & Placement Officer → career readiness & employability\nHead of Department → domain-specific technical workshops\nFaculty coordinator → practical learning activities\nIndustry Interaction Cell → industry-academia collaboration\nE-Cell → product, AI & startup workshops\nTechnical club → hackathons & challenges\nCreative club → design, branding & digital marketing\nInternship coordinator → internship readiness'],
+  ['What to offer by stream','Engineering / IT / CS → technical masterclass, mini-hackathon, AI workflow lab\nB.Sc IT / BCA / MCA → practical workshop + Industry Readiness Assessment\nManagement (BMS/BBA/MBA) → AI product management, business development\nCommerce → data & business analytics session\nMedia / Mass Media → digital marketing campaign workshop\nDesign → AI-powered design & visual communication\nPolytechnic → hands-on technical workshop + career awareness'],
+  ['What we offer colleges (LP Campus Industry Connect)','Free entry points: Industry readiness assessment, career awareness seminar, technical masterclass, practical workshop, mini-hackathon, resume & LinkedIn session, AI awareness workshop, industry project demo, faculty development workshop.\nPaid & optional: structured Industrial Experience programs.']],
+ kpis:[['New colleges researched','40 / week'],['Personalised approaches sent','30 / week'],['Meaningful conversations','10 / week'],['Meetings held','4–5 / week'],['Workshops confirmed','1–2 / week'],['Active college relationships (first 30 days)','3–5']],
+ script:{title:'Institutional proposal email',body:'Subject: Industry Readiness & Experiential Learning Initiative for Your Students\n\nDear [Name / Sir/Madam],\n\nGreetings from LearnProfessional.\n\nWe are an industry-oriented education organisation focused on bridging the gap between academic knowledge and practical professional experience.\n\nWe would like to explore an opportunity to conduct an interactive Industry Readiness and Experiential Learning session for students of [Department], [College].\n\nThe session can be customised to your departments and may include career guidance, practical industry demonstrations, emerging technology awareness and professional development insights.\n\nWe would appreciate a short 15-minute conversation at your convenience.\n\nRegards,\n[Your name]\nLP Campus Industry Connect, LearnProfessional\n[Phone]'},
+ templates:[
+  {t:'Research 40 MMR colleges for outreach',d:'Build this week\'s research list and segment it.',days:5,cl:['Pick the area / stream for this week','List 40 colleges with departments','Find decision-makers & official contacts','Note website & past collaborations','Segment each college A / B / C','Share the sheet with the admin']},
+  {t:'Send 30 personalised college proposals',d:'Personalised email/LinkedIn approach per department using the proposal template.',days:5,cl:['Pick 30 A/B colleges from the research list','Choose the right entry point for each','Personalise the template per department','Send & log each approach with date','Set follow-up date (+4 days)']},
+  {t:'Follow up on last week\'s college proposals',d:'Polite follow-up; switch entry point where there is no reply.',days:2,cl:['List all proposals without a reply','Send one polite follow-up each','Try a second entry point where silent','Update status and next steps']},
+  {t:'Hold a 15-min discovery meeting with [College]',d:'Understand their needs before recommending anything.',days:7,cl:['Confirm meeting time & person','Prepare questions: placement challenges, student interests, calendar','Hold meeting & take notes','Recommend one pilot activity','Send thank-you + summary email']},
+  {t:'Run pilot workshop at [College]',d:'45–90 min practical workshop with registration and follow-up.',days:10,cl:['Confirm date, room, AV and student count','Brief the mentor / speaker','Create registration form with consent','Prepare WhatsApp community link & counsellor slots','Run the workshop','Hand interested students to counselling']},
+  {t:'Send post-event report to [College]',d:'Attendance, outcomes, feedback and recommendations.',days:3,cl:['Compile attendance & feedback','Write outcomes and observed skill gaps','Recommend the next activity','Email report to the coordinator','Schedule next follow-up']}]},
+
+{id:'partner',name:'Training Partner Partnerships',icon:'brief',color:'#00b39f',
+ short:'Partner with institutes & consultants who already have students — we become their advanced training backend.',
+ why:'Thousands of institutes already spend on ads, counselling and local trust. They have students but lack advanced AI programs, industrial projects and career systems. We become their industrial-experience partner (B2B2C): they introduce students, LP delivers the program and handles enrollment centrally.',
+ steps:[
+  ['Shortlist the right partners','Computer training institutes, programming academies, digital marketing & design institutes, engineering coaching centres, education consultants, interview-prep institutes, skill centres, independent trainers, online communities.'],
+  ['Verify before you invest time','Check identity, reputation, and a REAL active student audience. 100 engaged students beat 10,000 unverified contacts.'],
+  ['Partnership discussion','Pitch it as expanding their offerings without building advanced infrastructure — not as "another reseller". Agree the model.'],
+  ['Start with Model A or B','A – Referral: they refer via unique code, LP does counselling, delivery and support, they earn commission after a valid enrollment.\nB – Authorised distribution: they actively promote and run intro sessions with our approved kit.'],
+  ['Sign a written agreement','Responsibilities, commission & payout conditions, refund handling, brand usage, student data handling, termination.'],
+  ['Hand over the distribution kit','Company profile, program catalogue, track comparison, FAQs, eligibility, creatives, workshop invites, unique registration link / code, enrollment instructions.'],
+  ['Orient their counsellors','30–45 minute session so they explain LP accurately.'],
+  ['Launch a pilot','A webinar or workshop for their existing students. Track registrations from their code.'],
+  ['Review monthly','Registrations, attendance, counselling conversion, enrollments, refunds, feedback. Expand the good ones; stop investing in inactive ones.']],
+ dos:['Prioritise partners with an active, relevant audience','Keep enrollment & payments centralised with LP','Give every partner the same approved materials','Track each partner\'s leads with their code','Review each partner every month'],
+ donts:['No franchise fees or territorial exclusivity at the start','Partners must not change pricing or promise employment','Partners must not misrepresent program inclusions','Don\'t treat a signed agreement as a productive partner','Don\'t keep supporting partners that generate nothing'],
+ knowledge:[
+  ['The 4 partnership models','A – Referral partnership: easiest to launch.\nB – Authorised distribution: for institutes with their own sales/counselling team.\nC – Co-branded academic: both brands visible; for strong local institutes.\nD – Institutional batch: partner brings a full batch; needs strong delivery capacity and formal contracts.\n→ Start with A and B only.'],
+  ['The partner pitch','"Developing advanced AI programs, industrial projects and career systems takes significant time and resources. LearnProfessional can be your industrial experience & advanced training partner. You introduce interested students; we manage the training, mentorship, projects and professional support. You expand your offerings, add value for your students and earn on successful enrollments."'],
+  ['Partner KPIs to watch','Qualified registrations · workshop attendance · counselling conversion · enrollments · refund rate · student feedback.']],
+ kpis:[['Partners shortlisted','15 / week'],['Partners verified & qualified','5 / week'],['Productive partners (first 30 days)','3'],['Pilot sessions run','1 per new partner'],['Monthly review','Every active partner']],
+ script:{title:'Partner outreach message',body:'Hi [Name],\n\nI\'m [Your name] from LearnProfessional. We work with institutes like [Institute] as an industrial-experience and advanced training partner.\n\nMany institutes have strong student relationships, but building advanced AI programs, real industrial projects and career development systems takes a lot of time and resources. We can handle that part — technical training, mentorship and project work — while your team continues to guide your students.\n\nIt helps you expand your offerings without new infrastructure and creates revenue on successful enrollments.\n\nCould we take 20 minutes this week to see if it fits?\n\nRegards,\n[Your name] · LearnProfessional\n[Phone]'},
+ templates:[
+  {t:'Shortlist 15 training institutes in [Area]',d:'Find institutes with an active, relevant student audience.',days:5,cl:['Search institutes by category & area','Note courses, student size, reputation','Shortlist the 15 best fits','Find owner / centre head contact']},
+  {t:'Verify & qualify 5 potential partners',d:'Check identity, reputation and real audience before pitching.',days:5,cl:['Check reviews and online presence','Confirm real, active student audience','Check for complaints / red flags','Mark qualified / not qualified']},
+  {t:'Partnership meeting with [Institute]',d:'Pitch as an industrial experience partner; agree Model A or B.',days:7,cl:['Book the meeting','Prepare the pitch & kit preview','Hold the meeting','Agree the model','Send the draft agreement']},
+  {t:'Onboard [Partner]: agreement, kit & orientation',d:'Signed agreement, distribution kit, unique code and counsellor orientation.',days:7,cl:['Agreement signed','Distribution kit shared','Unique registration code created','30–45 min counsellor orientation done','Pilot date fixed']},
+  {t:'Run pilot webinar with [Partner]',d:'First session for the partner\'s students.',days:10,cl:['Create registration link with partner code','Partner promotes to their students','Run the webinar / workshop','Hand interested students to counselling','Share results with the partner']},
+  {t:'Monthly partner performance review',d:'Review every active partner and decide expand / keep / stop.',days:3,cl:['Pull registrations & enrollments per partner','Check refunds & student feedback','Decide expand / keep / stop for each','Share feedback with partners']}]},
+
+{id:'ambassador',name:'Campus Ambassadors',icon:'mega',color:'#ff9f1c',
+ short:'LP Campus Leaders — student leaders who bring real opportunities to their campus communities.',
+ why:'Students discover opportunities through friends, seniors, clubs and class groups. A network of genuine student leaders inside colleges gives us trusted, low-cost reach. The goal is NOT to turn students into salespeople — it\'s to give capable leaders real leadership and event experience.',
+ steps:[
+  ['Open applications','A Campus Leaders application page: name, college, year, career interests, leadership experience, availability, why they want to join.'],
+  ['Select for quality, not followers','Look for communication, reliability, initiative, organising ability and real relationships — class reps, club members, student council, E-cell, past LP participants.'],
+  ['Short screening call','Explain the real responsibilities and expectations honestly.'],
+  ['Onboarding session','Give them a unique registration code, approved materials and the weekly activity plan.'],
+  ['Run the weekly rhythm','Mon share content · Tue learn student interests · Wed promote workshop · Thu encourage registrations · Fri coordinate with faculty/clubs · Sat support the live event · Sun submit weekly report.'],
+  ['Check who is active','Active = at least one approved, meaningful activity in the period. Don\'t celebrate 100 ambassadors if 5 contribute.'],
+  ['Grow them','L1 Campus Ambassador → L2 Campus Leader → L3 College Coordinator → L4 Regional Community Leader, based on contribution quality.']],
+ dos:['Keep it voluntary and independent of buying any program','Give real leadership training & a certificate for actual contribution','Reward verified enrollments, not raw registrations','Protect their reputation inside their college'],
+ donts:['No daily spamming of college groups','Ambassadors don\'t close sales, collect payments or promise placements','No multi-level / recruit-to-earn structures','Don\'t pay per registration at the start (creates fake leads)'],
+ knowledge:[
+  ['Incentive guide (starting point)','Professional Track enrollment → ₹500 · Career Accelerator enrollment → ₹1,000 · Workshop coordination → agreed fixed incentive · Top monthly contributors → recognition. Registrations alone → no money initially.'],
+  ['Growth targets','15 active ambassadors by day 30 · 40 by day 60 · 75–100 by day 90.']],
+ kpis:[['Active ambassadors (30 days)','15'],['Active ambassadors (60 days)','40'],['Active ambassadors (90 days)','75–100'],['Weekly reports submitted','100% of active']],
+ script:{title:'Campus Leaders recruitment post',body:'Become a LearnProfessional Campus Leader 🚀\n\nInterested in technology, professional development, community building and leadership?\n\nAs a Campus Leader you will coordinate professional development activities, organise industry-oriented workshops, build meaningful student networks and gain real leadership experience.\n\nJoining is voluntary — no purchase needed.\n\nApply here: [Application link]'},
+ templates:[
+  {t:'Recruit 5 campus ambassadors from [College]',d:'Find genuine student leaders, not follower counts.',days:7,cl:['Share the application link with clubs / reps','Shortlist applicants','Screening calls done','Selected students informed']},
+  {t:'Run ambassador onboarding session',d:'Onboard the new batch with codes, materials and weekly plan.',days:5,cl:['Schedule session','Prepare codes & approved materials','Run onboarding','Share weekly plan & report format']},
+  {t:'Collect & review weekly ambassador reports',d:'Check who is active and what worked.',days:2,cl:['Collect Sunday reports','Mark active / inactive','Recognise top contributors','Follow up with inactive ones']},
+  {t:'Plan a campus event with ambassador at [College]',d:'Ambassador coordinates; LP delivers.',days:10,cl:['Pick topic & date with ambassador','Get faculty / club permission','Registration form with consent','Run event','Ambassador submits outcome report']}]},
+
+{id:'referral',name:'Student & Alumni Referrals',icon:'share',color:'#ff4d8d',
+ short:'LP Refer & Grow — happy students introduce friends after a real positive experience.',
+ why:'Referrals use trust instead of buying attention. If students get real projects, mentor feedback and career progress, they have a genuine reason to recommend us. That\'s why the training team is also part of distribution: great experiences create the next customers; poor ones create refunds and complaints.',
+ steps:[
+  ['Spot the right moment','Ask only after a positive milestone: first project done, valuable mentor feedback, a great masterclass, a successful presentation, program completion.'],
+  ['Fix unhappiness first','If a student is unhappy or at risk, solve that — don\'t ask them for referrals.'],
+  ['Share their personal code / link','Every eligible student gets a unique referral link or code.'],
+  ['Let friends register themselves','The friend submits their own details voluntarily — never upload numbers without permission.'],
+  ['Counselling handles the rest','Our team counsels the friend; they decide freely.'],
+  ['Reward after verification','Reward is released after payment verification and the cancellation period; confirm to the referrer.'],
+  ['Collect stories','Testimonials, projects and alumni achievements (with consent) become our most credible marketing.']],
+ dos:['Ask after a concrete positive experience','Test non-monetary rewards too (masterclass, portfolio review)','Track % of enrollments coming from referrals','Watch satisfaction — it must rise with referrals'],
+ donts:['Don\'t ask right after registration','Don\'t collect friends\' numbers without permission','Don\'t stack multiple commissions on one enrollment','Don\'t push promotion harder than improving the experience'],
+ knowledge:[
+  ['Referral types','Student referral · Alumni referral · Group enrollment (friends joining one cohort) · Professional referral by mentors/trainers (always transparent).'],
+  ['Reward guide','Professional Track → ₹500 · Career Accelerator → ₹1,000, after successful enrollment.']],
+ kpis:[['Referred registrations','Track weekly'],['Referral conversion rate','Track monthly'],['Share of enrollments from referrals','Grow month on month'],['Student satisfaction','Must not fall']],
+ script:{title:'Referral message (after a milestone)',body:'Hi [Name], congratulations on [milestone]! 🎉\n\nIf you know someone who wants to build practical skills and real industry exposure, you can introduce them to our upcoming Industrial Experience orientation.\n\nThey can explore the programs and decide for themselves whether LearnProfessional suits their goals.\n\nEligible successful referrals earn a reward under LP Refer & Grow.\n\nYour referral link: [link]'},
+ templates:[
+  {t:'Identify students who hit a positive milestone',d:'Find the right people to ask for referrals this week.',days:3,cl:['Check project completions & mentor feedback','List students with milestones','Exclude unhappy / at-risk students','Share list with counsellor']},
+  {t:'Send referral messages to [Batch]',d:'Personal message with their unique link.',days:3,cl:['Create / confirm referral codes','Personalise message per student','Send messages','Log responses']},
+  {t:'Collect 3 student testimonials (with consent)',d:'Video or text stories about real projects.',days:7,cl:['Pick 3 happy students','Get written consent','Record / collect testimonial','Hand over to content team']}]},
+
+{id:'product',name:'Job Portal & AI Tools',icon:'laptop',color:'#1fb5ea',
+ short:'Product-led growth — free, genuinely useful career tools that build our own audience.',
+ why:'Colleges and partners lend us their audiences. Product-led growth lets us build our OWN. Students search for jobs, internships, resume help and interview prep all the time — if our job portal and AI tools solve these problems for free, students keep coming back, and only some of them, when it\'s relevant, will want structured training.',
+ steps:[
+  ['Publish genuine opportunities','Real internships and jobs with clear eligibility, skills and application process.'],
+  ['Build searchable pages','Useful pages for what students search: "data analytics internships for freshers", "software internships in Mumbai", "Python interview preparation"…'],
+  ['Promote the free tools','Industry Readiness Assessment, AI Resume Evaluator, career roadmaps, mock interviews.'],
+  ['Segment users by intent','Exploring → just give value. Development-focused → relevant learning suggestions. High-intent (asks for mentorship/program details) → counselling, with permission.'],
+  ['Recommend in context','Based on a real skill gap: free resources first, a practical challenge, then the relevant LP program as an optional path.'],
+  ['Measure usefulness first','Active students, returning users, applications — not only course sales.']],
+ dos:['Free tools must be useful even if nobody enrolls','Keep paid training clearly separate and optional','Fewer, accurate, updated pages beat thousands of thin ones'],
+ donts:['Never make jobs conditional on buying training','Never fake low scores or exaggerate skill gaps','Don\'t push every user to sales'],
+ knowledge:[
+  ['Build order','P0: job portal, AI resume evaluator, Industry Readiness Assessment · P1: career roadmap, AI mock interview, JD decoder, portfolio evaluator · P2: AI resume builder.'],
+  ['Assessment sections','Technical fundamentals · applied problem-solving · logical reasoning · career awareness · communication · practical readiness. Different domains need different questions.']],
+ kpis:[['Monthly active students','Grow'],['Assessment completion rate','Track'],['Returning user rate','Track'],['Organic registrations','Grow'],['Counselling requests','Track']],
+ script:{title:'Sharing the free assessment',body:'Not sure if you\'re industry-ready? 🤔\n\nTake LearnProfessional\'s free Industry Readiness Assessment — it checks your technical basics, problem-solving and practical readiness and gives you a personal report with next steps.\n\nFree, takes about 20 minutes: [link]'},
+ templates:[
+  {t:'Add 20 verified internship listings',d:'Real, verified opportunities with clear eligibility.',days:5,cl:['Source 20 opportunities','Verify each is genuine','Write clear eligibility & skills','Publish & share in communities']},
+  {t:'Write 2 SEO career guides',d:'Useful pages for what students actually search.',days:7,cl:['Pick 2 search topics','Draft guides','Review for accuracy','Publish & link from job pages']},
+  {t:'Share free assessment with 3 communities',d:'Promote the assessment where students already are.',days:5,cl:['Pick 3 relevant communities','Get organiser permission','Share post','Track completions']}]},
+
+{id:'community',name:'Community & Creator Partnerships',icon:'chat',color:'#9b5de5',
+ short:'Collaborate with student communities and career creators through useful joint events.',
+ why:'Coding clubs, AI/dev/design/marketing communities, E-cells and career creators already have attention and trust. Instead of building every audience from zero, we collaborate through genuinely useful events — and we run our own WhatsApp community that students stay in even when they\'re not buying anything.',
+ steps:[
+  ['List relevant communities & creators','College coding clubs, AI & developer communities, design & marketing groups, E-cells, career communities, student opportunity groups, educational YouTubers, Instagram career creators.'],
+  ['Check real engagement','Audience demographics, content type, engagement quality, geography, past educational collaborations. 200 active members > 5,000 silent ones.'],
+  ['Pitch a specific event','e.g. "Build Your First AI-Powered Business Workflow". Never open with "please promote our course".'],
+  ['Split responsibilities','LP: mentor, content, demo, registration page, participant support. Partner: promotion & coordination.'],
+  ['Run & follow up','Deliver value; students who ask about LP get relevant recommendations.'],
+  ['For creators','Prefer joint masterclasses and performance-based affiliate deals over expensive sponsored videos. Paid promotions must be clearly disclosed.'],
+  ['Run the LP community calendar','Mon career question · Tue quiz · Wed practical challenge · Thu industry insight / demo · Fri career discussion · Sat live masterclass · Sun weekly resources & opportunities.']],
+ dos:['Lead with a useful event','Pick small, relevant creators over big general ones','Keep our own community active every day'],
+ donts:['Don\'t create a WhatsApp group and leave it silent until you sell','Don\'t judge creators by follower count alone','Don\'t measure success by total group members'],
+ knowledge:[['Creator models','Affiliate (commission on verified enrollments) · Sponsored content (clearly disclosed) · Joint masterclass · Educational series · Community partnership.']],
+ kpis:[['Active community members','Grow'],['Event registrations & attendance','Track per event'],['Returning attendees','Grow'],['Counselling requests from community','Track']],
+ script:{title:'Creator outreach message',body:'Hello [Creator name],\n\nI came across your content on [career domain] and see a strong alignment with what we\'re building at LearnProfessional — bridging academic knowledge and practical industry experience.\n\nWe\'d love to run a collaborative masterclass for your audience, where our technical team gives actionable, hands-on industry insights.\n\nWe\'re also open to a transparent, performance-based partnership for students who voluntarily explore our programs.\n\nLooking forward to connecting!\nTeam LearnProfessional'},
+ templates:[
+  {t:'Shortlist 10 communities / creators',d:'Relevant, genuinely engaged audiences.',days:5,cl:['Search communities & creators','Check engagement quality','Shortlist 10','Find organiser contact']},
+  {t:'Pitch a joint masterclass to [Creator/Community]',d:'Specific event proposal, not a promotion request.',days:5,cl:['Choose event topic','Send outreach message','Agree date & responsibilities','Create registration page']},
+  {t:'Post this week\'s WhatsApp community calendar',d:'One useful post every day.',days:7,cl:['Mon: career question','Tue: quiz','Wed: challenge','Thu: industry insight','Fri: career discussion','Sat: live masterclass','Sun: resources & opportunities']}]},
+
+{id:'content',name:'Content Creation',icon:'video',color:'#ff6b35',
+ short:'Reels, posts and stories that build trust and feed every other channel.',
+ why:'Content makes every other channel easier: a TPO who has seen our LinkedIn posts replies faster, a student who watched our reels trusts the workshop invite, and partners get ready-made creatives. Good content shows real work — projects, labs, mentors — instead of just claims.',
+ steps:[
+  ['Use 5 content pillars','1) Career clarity — roadmaps, which role fits you · 2) Skill bites — quick how-tos, AI workflows · 3) Proof — student projects, Experience Lab moments, testimonials (with consent) · 4) Industry insight — how real teams work, JDs decoded · 5) Opportunities — internships from our portal, upcoming workshops.'],
+  ['Plan the week on Monday','Fill a weekly calendar: platform, pillar, topic, owner, posting date.'],
+  ['Write strong hooks','The first 2 seconds decide everything. e.g. "3 skills every data analyst intern is tested on", "Your resume gets 6 seconds — here\'s what they read".'],
+  ['Script short videos','30–45 sec: Hook → problem → 3 quick points → call to action (free workshop / free assessment).'],
+  ['Batch-shoot','Record 4–6 videos in one session; good light, clear audio, captions always.'],
+  ['Edit & publish','Captions, brand colours, cover text. Post at consistent times.'],
+  ['Repurpose everything','One reel → LinkedIn post → WhatsApp community post → carousel → blog / SEO page.'],
+  ['Engage & review','Reply to comments within 24 hours. Every Friday review saves, shares and workshop registrations; double down on what works.']],
+ dos:['Show real work, projects and labs','Get consent before showing any student\'s face or name','Keep a consistent brand look','Always end with one clear next step'],
+ donts:['No fake reviews or invented testimonials','Never claim job guarantees or unverified results','Don\'t use copyrighted music or clips outside platform libraries','Don\'t post without captions'],
+ knowledge:[
+  ['Platform guide','Instagram Reels → students, awareness, workshops\nLinkedIn → credibility with colleges, TPOs, partners & recruiters\nYouTube (Shorts + long) → tutorials, masterclass recordings\nWhatsApp community → nurture & daily value'],
+  ['Suggested weekly output','4 Instagram reels · 3 LinkedIn posts · 1 long video or masterclass clip · 7 community posts · 1 student / project story'],
+  ['Reel script formula','HOOK (0–3s): a surprising fact or question\nPROBLEM (3–10s): what students get wrong\nVALUE (10–35s): 3 quick, specific points\nCTA (35–45s): "Join our free Experience Lab — link in bio"']],
+ kpis:[['Posts published','As per weekly plan'],['Saves & shares','Track weekly'],['Profile visits → registrations','Track weekly'],['Followers from MMR students','Grow']],
+ script:{title:'Sample 40-second reel script',body:'HOOK: "Most freshers lose the interview before it starts. Here\'s why."\n\nPROBLEM: "Your resume lists courses. Recruiters look for proof you\'ve built something."\n\nVALUE:\n1. Add 2 real projects with a problem, your approach and the result.\n2. Use the exact skill words from the job description.\n3. Put a GitHub / portfolio link at the top.\n\nCTA: "Want feedback on yours? Try our free AI Resume Evaluator — link in bio."'},
+ templates:[
+  {t:'Plan next week\'s content calendar',d:'Fill the weekly calendar across platforms and pillars.',days:2,cl:['Review last week\'s best posts','Pick topics across the 5 pillars','Assign platform & posting date','Share calendar with team']},
+  {t:'Script & shoot 4 reels',d:'Batch-shoot short videos using the reel formula.',days:5,cl:['Write 4 hooks','Write scripts (30–45s)','Book shoot slot & setup','Shoot all 4','Send for editing']},
+  {t:'Write 3 LinkedIn posts for colleges & partners',d:'Credibility content: labs, projects, industry insights.',days:5,cl:['Pick 3 topics','Draft posts','Add visuals','Publish on schedule']},
+  {t:'Edit & publish Experience Lab highlight',d:'Show real students building real things (with consent).',days:4,cl:['Collect footage & photos','Confirm student consent','Edit with captions','Publish & share in community']},
+  {t:'Repurpose top post across platforms',d:'Turn the best post into 3 more formats.',days:3,cl:['Pick top post by saves/shares','LinkedIn version','WhatsApp community version','Carousel / blog version']}]},
+
+{id:'calling',name:'Cold Calling & Tele-counselling',icon:'phone',color:'#22c55e',
+ short:'Targeted, permission-based calls to colleges, partners and students who opted in.',
+ why:'Calling still works — when it\'s targeted. Calling official numbers of colleges and institutes to book meetings is normal B2B outreach. For students, call only people who registered, attended, took an assessment, were referred or enquired. Random calls to purchased databases waste time, annoy people and damage the brand.',
+ steps:[
+  ['Build today\'s call list (warm first)','Priority: today\'s registrants & enquiries → workshop attendees → assessment takers → referred students → follow-ups due. For B2B: colleges / institutes from the research list.'],
+  ['Research for 60 seconds before dialling','College, year, interest, what they attended or asked. Never call blind.'],
+  ['Call in the right window','Colleges & institutes: working hours (about 10:30–1:00 and 2:30–4:30). Students: usually late afternoon / early evening — avoid lecture and exam times.'],
+  ['First 10 seconds','Who you are, why you\'re calling, ask permission: "Is this a good time for 2 minutes?" If not, book a callback.'],
+  ['Discover, don\'t pitch','Ask about their year, goals, current skills and what they want. Listen more than you talk.'],
+  ['Recommend ONE next step','Free workshop, assessment, orientation, or a counselling session — not a hard sell on the first call.'],
+  ['Handle objections honestly','Use the objection guide. Never invent urgency or promise jobs.'],
+  ['Log immediately','Outcome, notes and next follow-up date right after each call. Send a WhatsApp/email summary only if they agree.'],
+  ['Respect "don\'t call me"','Mark them do-not-contact immediately and never call again.']],
+ dos:['Call warm, opted-in leads first','Smile and speak slowly — introduce yourself clearly','Book a specific next step with date & time','Measure conversations and next steps, not dial count'],
+ donts:['Don\'t call purchased / random student databases','Don\'t make promotional calls to DND-registered numbers — follow TRAI rules on commercial communication','No false urgency, pressure or job guarantees','Don\'t call students repeatedly after they say no'],
+ knowledge:[
+  ['B2B call script (college)','"Good morning, I\'m [Name] from LearnProfessional. We run free industry-readiness and practical workshops for students. Could you tell me who coordinates training or placement activities for [department]? … Could I send a short proposal and book a 15-minute call with them this week?"'],
+  ['Student call script (opted-in)','"Hi [Name], this is [Your name] from LearnProfessional — you registered for [workshop / assessment]. Is this a good time for 2 minutes? … What year are you in and what kind of role are you aiming for? … Based on that, the best next step would be [workshop / assessment / orientation] on [date]. Shall I send you the link?"'],
+  ['Objection guide','"Fee is too high" → compare tracks honestly, share official options, point to free workshops.\n"Need to ask parents" → offer a short parent call + written program details.\n"Exams / no time" → share cohort dates; follow up after exams.\n"Will I get a job?" → be honest: no job guarantee; explain projects, mentorship and the free job portal.\n"I can learn free online" → agree; explain mentor feedback & real project work; invite to a free Experience Lab.']],
+ kpis:[['Connected calls','Track daily'],['Meaningful conversations','Track daily'],['Next steps booked (meetings / workshops / counselling)','Main KPI'],['Follow-ups logged same day','100%']],
+ script:{title:'Opening lines',body:'B2B: "Good morning, I\'m [Name] from LearnProfessional. We run free, practical industry-readiness workshops for students. Who coordinates training activities for [department]?"\n\nStudent (opted in): "Hi [Name], this is [Your name] from LearnProfessional — you registered for [event]. Is now a good time for 2 minutes?"\n\nClose: "Great — I\'ll send the link for [next step] on [date]. Anything else I can help with?"'},
+ templates:[
+  {t:'Call today\'s workshop registrants',d:'Warm calls to everyone who registered — book the next step.',days:1,cl:['Export today\'s registrant list','Research each lead quickly','Make calls','Book next steps','Log outcomes & follow-up dates']},
+  {t:'Call 20 colleges\' TPO / department offices',d:'B2B calls to find the right person and book 15-min meetings.',days:3,cl:['Pick 20 colleges from research list','Call during working hours','Identify the right decision-maker','Send proposal email','Book meetings & log']},
+  {t:'Follow-up calls on counselling leads',d:'Students who attended / asked — move them one step forward.',days:2,cl:['List due follow-ups','Call each lead','Handle objections honestly','Update status & next date']},
+  {t:'Call back all inbound enquiries within 24h',d:'Fast response to students who reached out.',days:1,cl:['Collect enquiries from all channels','Call within 24 hours','Recommend one next step','Log outcomes']}]}
+];
+const GENERAL={id:'general',name:'General / Operations',icon:'folder',color:'#475569',short:'Anything else — admin, academic, planning.',templates:[]};
+const CATS=[...PB,GENERAL];
+const cat=id=>CATS.find(c=>c.id===id)||GENERAL;
+const STATUS=[['todo','Briefing','#7c83b8'],['doing','In action','#5b5bf7'],['review','Debrief','#ff9f1c'],['done','Mission complete','#22c55e']];
+const PRI=[['high','High threat','#ff4d6d'],['medium','Medium threat','#ffd60a'],['low','Low threat','#9aa0b8']];
+const MCOLORS=['#4f46e5','#0d9488','#d97706','#db2777','#0284c7','#7c3aed','#ea580c','#16a34a','#475569'];
+
+/* ========== store ========== */
+const KEY='lp_team_hub_v1';
+let DB=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.members)return Object.assign({members:[],tasks:[],activity:[],viewAs:'admin'},d);}catch(e){}return{members:[],tasks:[],activity:[],viewAs:'admin'};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){alert('Could not save: '+e.message);}}
+function act(t){DB.activity.unshift({t,at:new Date().toISOString()});DB.activity=DB.activity.slice(0,120);}
+const mem=id=>DB.members.find(m=>m.id===id);
+const isAdmin=()=>DB.viewAs==='admin'||!mem(DB.viewAs);
+const me=()=>isAdmin()?null:mem(DB.viewAs);
+const av=(m,cls)=>m?'<div class="av '+(cls||'')+'" style="background:'+m.color+'" title="'+esc(m.name)+'">'+esc(initials(m.name))+'</div>':'<div class="av '+(cls||'')+'" style="background:#cbd5e1" title="Unassigned">'+ic('user','width:14px;height:14px')+'</div>';
+const tint=(c,a)=>c+(a||'1a');
+const overdue=t=>t.status!=='done'&&t.due&&t.due<today();
+function dueChip(t){if(!t.due)return '';if(t.status==='done')return '<span class="chip g">'+ic('check')+fmt(t.due)+'</span>';const o=overdue(t),td=t.due===today();return '<span class="chip '+(o?'red':td?'amb':'g')+'">'+ic('cal')+(o?'Overdue · ':'')+fmt(t.due)+'</span>';}
+const catChip=c=>'<span class="chip" style="background:'+tint(c.color)+';color:'+c.color+'"><span class="dot" style="background:'+c.color+'"></span>'+esc(c.name)+'</span>';
+const priDot=p=>{const x=PRI.find(q=>q[0]===p)||PRI[1];return '<span class="pdot" style="background:'+x[2]+'" title="'+x[1]+' priority"></span>';};
+const ckProg=t=>{const n=(t.checklist||[]).length;if(!n)return '';const d=t.checklist.filter(c=>c.d).length;return '<span class="chip '+(d===n?'grn':'g')+'">'+ic('list')+d+'/'+n+'</span>';};
+function toast(msg){const t=$('#toast');t.innerHTML=ic('check')+esc(msg);t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200);}
+
+
+/* ========== hero theme helpers ========== */
+const SFX={college:'CAMPUS!',partner:'TEAM UP!',ambassador:'LEAD!',referral:'SHARE!',product:'BUILD!',community:'RALLY!',content:'ACTION!',calling:'RING RING!'};
+const XPP={high:150,medium:100,low:60};
+const RANKS=[['Rookie',0],['Sidekick',200],['Hero',500],['Super Hero',1000],['Legend',2000]];
+function xpOf(id){const m=mem(id);let x=0;DB.tasks.forEach(t=>{if(t.assignee===id){if(t.status==='done')x+=XPP[t.priority]||100;x+=(t.checklist||[]).filter(c=>c.d).length*10;}if(m)(t.updates||[]).forEach(u=>{if(u.by===m.name)x+=5;});});return x;}
+function rankOf(x){let i=0;RANKS.forEach((r,k)=>{if(x>=r[1])i=k;});return{i,name:RANKS[i][0],min:RANKS[i][1],next:RANKS[i+1]||null};}
+function rankChip(id){const r=rankOf(xpOf(id));return '<span class="rank r-'+r.i+'">'+r.name+'</span>';}
+function rng(s){return()=>{s=(s*9301+49297)%233280;return s/233280;};}
+function cityRects(w,h,maxH,seed){const R=rng(seed);let x=-5,o='';while(x<w){const bw=26+R()*44,bh=40+R()*(maxH-40),y=h-bh;o+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(bh+3).toFixed(1)+'" fill="'+(R()>.5?'#141a3d':'#1f2760')+'" stroke="#0b1026" stroke-width="2"/>';if(R()>.6)o+='<rect x="'+(x+bw/2-1).toFixed(1)+'" y="'+(y-12).toFixed(1)+'" width="2.5" height="12" fill="#2a3170"/>';for(let wy=y+8;wy<h-8;wy+=12)for(let wx=x+6;wx<x+bw-8;wx+=10)if(R()>.55)o+='<rect x="'+wx.toFixed(1)+'" y="'+wy.toFixed(1)+'" width="4" height="6" fill="#ffd60a" opacity="'+(.4+R()*.6).toFixed(2)+'"/>';x+=bw+2;}return o;}
+function heroFig(x,y){const arm=d=>'<path d="'+d+'" fill="none" stroke="#0b1026" stroke-width="12" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#2a3170" stroke-width="6.5" stroke-linecap="round"/>';
+ return '<g transform="translate('+x+','+y+')" stroke="#0b1026" stroke-width="3" stroke-linejoin="round">'+
+ '<path class="cape" d="M-24 32 Q-66 96 -52 150 L-14 140 L0 150 L14 140 L52 150 Q66 96 24 32 Z" fill="#ff4d6d"/>'+
+ '<path d="M-15 96 L-19 146 L-3 146 L0 104 L3 146 L19 146 L15 96 Z" fill="#2a3170"/>'+
+ '<path d="M-22 136 h19 v14 h-21z M3 136 h19 l2 14 h-21z" fill="#ffd60a"/>'+
+ '<path d="M-23 31 Q0 23 23 31 L17 98 L-17 98 Z" fill="#2a3170"/>'+
+ arm('M-22 34 L-38 62 L-17 84')+arm('M22 34 L38 62 L17 84')+
+ '<rect x="-17" y="86" width="34" height="8" fill="#ffd60a"/>'+
+ '<polygon points="0,44 14,51 14,67 0,74 -14,67 -14,51" fill="#ffd60a"/><text x="0" y="65" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="14" fill="#0b1026" stroke="none">LP</text>'+
+ '<rect x="-5" y="24" width="10" height="9" fill="#f2c094"/>'+
+ '<circle cx="0" cy="14" r="13" fill="#f2c094"/>'+
+ '<path d="M-14 10 Q-13 -4 0 0 Q13 -4 14 10 Q7 3 0 5 Q-7 3 -14 10Z" fill="#0b1026"/>'+
+ '<path d="M-14 11 Q0 6 14 11 L13 18 Q0 14 -13 18 Z" fill="#ffd60a"/>'+
+ '<path d="M-8 14 l5 .8 M3 14.8 l5 -.8" stroke-width="2.4" stroke-linecap="round"/>'+
+ '<path d="M-4 22 Q0 25 4 22" fill="none" stroke-width="2" stroke-linecap="round"/>'+
+ '</g>';}
+function sceneSVG(){const R=rng(11);let o='<svg class="scene" viewBox="0 0 640 260" preserveAspectRatio="xMaxYMax meet">';
+ for(let i=0;i<46;i++)o+='<circle cx="'+(R()*640).toFixed(0)+'" cy="'+(R()*150).toFixed(0)+'" r="'+(R()*1.6+.5).toFixed(1)+'" fill="#fff" opacity="'+(R()*.6+.3).toFixed(2)+'"/>';
+ o+='<g class="moon"><circle cx="540" cy="66" r="44" fill="#fff1b8" stroke="#0b1026" stroke-width="4"/><circle cx="524" cy="54" r="8" fill="#f3d97c"/><circle cx="556" cy="82" r="11" fill="#f3d97c"/><circle cx="560" cy="48" r="5" fill="#f3d97c"/></g>';
+ o+=cityRects(640,260,125,9);
+ o+='<rect x="372" y="200" width="200" height="62" fill="#0b1026"/><rect x="364" y="193" width="216" height="11" rx="2" fill="#2a3170" stroke="#0b1026" stroke-width="3"/><rect x="392" y="214" width="14" height="10" fill="#ffd60a" opacity=".8"/><rect x="420" y="214" width="14" height="10" fill="#ffd60a" opacity=".5"/>';
+ o+=heroFig(470,44);
+ o+='</svg>';return o;}
+function burst(fill,stroke,n,r1,r2,c){let p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n,r=i%2?r2:r1;p.push((c+r*Math.cos(a)).toFixed(1)+','+(c+r*Math.sin(a)).toFixed(1));}return '<svg viewBox="0 0 '+2*c+' '+2*c+'"><polygon points="'+p.join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="6" stroke-linejoin="round"/></svg>';}
+function heroBanner(greet,open,od){
+ return '<div class="hero"><div class="hero-txt"><span class="kicker">'+esc(new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</span><h2 class="bang">'+greet+', Commander!</h2><div class="bubble">'+(open?'<b>'+open+'</b> missions are active across <b>'+DB.members.length+'</b> heroes. '+(od?'<span style="color:var(--bad)"><b>'+od+'</b> need rescue!</span>':'The city is safe.'):'The city is quiet — assign your first mission!')+'</div><div class="hero-btns"><button class="btn" data-a="addmember">'+ic('userplus')+'Recruit hero</button><button class="btn pri" data-a="assign">'+ic('bolt')+'Assign mission</button></div></div>'+sceneSVG()+'</div>';}
+function leaderboard(){
+ const L=DB.members.map(m=>({m,x:xpOf(m.id)})).sort((a,b)=>b.x-a.x);
+ let h='<div class="card"><div class="ch"><h3>Hero leaderboard</h3><span class="s">XP: mission done +60/100/150 · each step +10 · each update +5</span></div>';
+ if(!L.length)return h+'<div style="color:var(--muted)">Recruit heroes to start the leaderboard.</div></div>';
+ return h+L.map((r,i)=>{const rk=rankOf(r.x),pc=rk.next?Math.min(100,(r.x-rk.min)/(rk.next[1]-rk.min)*100):100;return '<div class="li lb"><div class="pos'+(i===0&&r.x>0?' gold':'')+'">'+(i+1)+'</div>'+av(r.m)+'<div style="flex:1;min-width:0"><div class="t">'+esc(r.m.name)+' <span class="rank r-'+rk.i+'">'+rk.name+'</span></div><div class="bar sm"><i style="width:'+pc+'%;background:'+r.m.color+'"></i></div><div class="m">'+(rk.next?(rk.next[1]-r.x)+' XP to '+rk.next[0]:'Max rank — Legend!')+'</div></div><div class="xpv">'+r.x+'<small> XP</small></div></div>';}).join('')+'</div>';}
+function celebrate(t){const xp=XPP[t.priority]||100,el=$('#boom'),cols=['#ffd60a','#ff4d6d','#5b5bf7','#00c2a8','#22c55e'];let conf='';
+ for(let i=0;i<46;i++)conf+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+cols[i%5]+';animation-delay:'+(Math.random()*.5).toFixed(2)+'s;animation-duration:'+(1.4+Math.random()*1.2).toFixed(2)+'s"></i>';
+ const m=mem(t.assignee);
+ el.innerHTML=conf+'<div class="bw">'+burst('#ffd60a','#0b1026',16,205,150,215)+'<div class="bm"><div class="big">MISSION<br>COMPLETE!</div><div class="xp">+'+xp+' XP'+(m?' for '+esc(m.name.split(' ')[0]):'')+'</div></div></div>';
+ el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(celebrate.h);celebrate.h=setTimeout(()=>el.classList.remove('show'),2100);}
+
+/* ========== router ========== */
+const UI={f:{member:'',cat:'',pri:'',q:''},pbTab:'how',adminTab:'assign',myFilter:'open',myMember:''};
+function route(){const h=(location.hash||'').slice(1);if(!h)return isAdmin()?'dashboard':'mytasks';return h;}
+function render(){
+ let r=route();
+ if(!isAdmin()&&['dashboard','admin','team'].includes(r)){location.hash='#mytasks';return;}
+ renderSide(r);renderTop(r);
+ const p=$('#page');
+ if(r==='dashboard')renderDash(p);
+ else if(r==='board')renderBoard(p);
+ else if(r==='playbooks')renderPlaybooks(p);
+ else if(r.startsWith('pb/'))renderPlaybook(p,r.slice(3));
+ else if(r==='team')renderTeam(p);
+ else if(r==='admin')renderAdmin(p);
+ else if(r==='mytasks')renderMy(p);
+ else renderDash(p);
+ if(UI.open)renderDrawer();
+}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
+window.addEventListener('scroll',()=>$('#top').classList.toggle('sc',scrollY>4));
+
+function renderSide(r){
+ const open=DB.tasks.filter(t=>t.status!=='done');
+ const myOpen=me()?open.filter(t=>t.assignee===me().id):[];
+ const od=(me()?myOpen:open).filter(overdue).length;
+ const n=(h,icn,l,ct)=>'<a class="nav '+(r===h||(h==='playbooks'&&r.startsWith('pb/'))?'on':'')+'" href="#'+h+'">'+ic(icn)+'<span>'+l+'</span>'+(ct!=null?ct:'')+'</a>';
+ let h='<div class="logo"><div class="mark">LP</div><div><b>LP HERO HQ</b><span>Mission control for growth</span></div></div>';
+ if(isAdmin()){
+  h+=n('dashboard','dash','HQ dashboard')+n('board','board','Mission board','<span class="ct">'+open.length+'</span>')+n('mytasks','list','Hero missions',od?'<span class="ct red">'+od+' late</span>':'')+n('playbooks','book','Mission playbooks')+n('team','users','Hero squad','<span class="ct">'+DB.members.length+'</span>')+n('admin','shield','Command center');
+ }else{
+  h+=n('mytasks','list','My missions','<span class="ct '+(od?'red':'')+'">'+myOpen.length+'</span>')+n('board','board','My mission board')+n('playbooks','book','Mission playbooks');
+ }
+ h+='<div class="nl">Playbooks</div>'+PB.map(p=>'<div class="pbnav '+(r==='pb/'+p.id?'on':'')+'" data-go="#pb/'+p.id+'"><span class="dot" style="background:'+p.color+'"></span>'+esc(p.name)+'</div>').join('');
+ h+='<div class="side-foot"><b>'+(isAdmin()?'Commander mode':'Suit up, '+esc(me().name.split(' ')[0])+'!')+'</b>'+(isAdmin()?'Switch "Viewing as" to see HQ through any hero\'s eyes.':'Open a mission to see exactly how to do it, step by step.')+'</div>';
+ $('#side').innerHTML=h+'<svg class="city" viewBox="0 0 264 150" preserveAspectRatio="xMidYMax slice">'+cityRects(264,150,130,3)+'</svg>';
+}
+const TITLES={dashboard:['HQ Dashboard','Every mission your squad is running'],board:['Mission board','Drag missions between columns to update them'],playbooks:['Mission playbooks','How to win every distribution mission'],team:['Hero squad','Your heroes, their ranks and workload'],admin:['Command center','Recruit heroes and assign missions'],mytasks:['My missions','Your missions, most urgent first']};
+function renderTop(r){
+ let t=TITLES[r]||['',''];
+ if(r.startsWith('pb/'))t=['Mission playbook',cat(r.slice(3)).name];
+ if(r==='mytasks'&&isAdmin())t=['Hero missions','Pick a hero to see their missions'];
+ if(r==='board'&&!isAdmin())t=['My mission board','Drag missions to update them'];
+ $('#top').innerHTML='<div><h1 class="bang">'+esc(t[0])+'</h1><div class="sub">'+esc(t[1])+'</div></div><span class="sp"></span>'+
+  '<div class="search">'+ic('search')+'<input id="gq" placeholder="Search missions…" value="'+esc(UI.f.q)+'"></div>'+
+  '<div class="viewas">Viewing as<select id="viewAs"><option value="admin">Admin</option>'+DB.members.map(m=>'<option value="'+m.id+'" '+(DB.viewAs===m.id?'selected':'')+'>'+esc(m.name)+'</option>').join('')+'</select></div>'+
+  (isAdmin()?'<button class="btn pri" data-a="assign">'+ic('plus')+'Assign mission</button>':'');
+ $('#viewAs').onchange=e=>{DB.viewAs=e.target.value;save();UI.f.member='';location.hash=isAdmin()?'#dashboard':'#mytasks';render();toast(isAdmin()?'Viewing as Admin':'Viewing as '+me().name);};
+ $('#gq').oninput=e=>{UI.f.q=e.target.value;if(route()!=='board'){location.hash='#board';}else{const pos=e.target.selectionStart;render();const g=$('#gq');g.focus();g.setSelectionRange(pos,pos);}};
+}
+
+/* ========== dashboard ========== */
+function renderDash(p){
+ const T=DB.tasks,t0=today();const open=T.filter(t=>t.status!=='done');
+ const od=open.filter(overdue),wk=open.filter(t=>t.due&&t.due>=t0&&t.due<=addDays(t0,7)),dw=T.filter(t=>t.status==='done'&&t.doneAt&&t.doneAt>=addDays(t0,-7));
+ const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+ let h=heroBanner(greet,open.length,od.length);
+ if(!DB.members.length){
+  h+='<div class="card" style="margin-top:18px"><div class="ch"><h3>Assemble your squad in 3 steps</h3><span class="sp"></span><button class="btn sm" data-a="demo">'+ic('sparkle')+'Load demo team & tasks</button></div><div class="grid g3">'+
+   [['userplus','Recruit heroes','Add team members with their role in Command center.','addmember','Recruit hero'],['book','Pick a playbook','Each playbook explains the task and how to do it.','go:#playbooks','Open playbooks'],['bolt','Launch missions','Use ready-made missions — steps become a checklist.','assign','Assign a mission']].map(([i,a,b,c,d],k)=>'<div style="display:flex;gap:12px"><div class="tile" style="background:var(--brand-soft);color:var(--brand)">'+ic(i)+'</div><div><b>'+(k+1)+'. '+a+'</b><div style="color:var(--muted);font-size:13px;margin:2px 0 8px">'+b+'</div><button class="btn sm" '+(c.startsWith('go:')?'data-go="'+c.slice(3)+'"':'data-a="'+c+'"')+'>'+d+' '+ic('arrow')+'</button></div></div>').join('')+'</div></div>';
+ }
+ h+='<div class="grid g4" style="margin-top:18px">'+[['Active missions',open.length,'bolt','#5b5bf7'],['Due this week',wk.length,'cal','#1fb5ea'],['Need rescue (overdue)',od.length,'alert','#ff4d6d'],['Completed · 7 days',dw.length,'check','#22c55e']].map(([l,v,i,c])=>'<div class="card stat"><div class="ic" style="background:'+tint(c)+';color:'+c+'">'+ic(i)+'</div><div><div class="v">'+v+'</div><div class="l">'+l+'</div></div></div>').join('')+'</div>';
+ h+='<div class="sec"><h2>Mission playbooks</h2><span class="s">Every mission type, with how-to, scripts and targets — open one or assign straight away</span></div><div class="grid g4">'+PB.map(pbCard).join('')+'</div>';
+ h+='<div class="grid g21" style="margin-top:28px"><div class="card"><div class="ch"><h3>Squad workload</h3><span class="sp"></span><a href="#team" class="btn sm ghost">View team '+ic('arrow')+'</a></div>'+(DB.members.length?DB.members.map(m=>{const mt=T.filter(t=>t.assignee===m.id),o=mt.filter(t=>t.status!=='done'),d=mt.length-o.length,late=o.filter(overdue).length;return '<div class="li click" data-go="#mytasks" data-mm="'+m.id+'">'+av(m)+'<div style="flex:1;min-width:0"><div class="t">'+esc(m.name)+'</div><div class="m">'+esc(m.role||'')+'</div></div><div style="width:34%"><div class="bar"><i style="width:'+(mt.length?d/mt.length*100:0)+'%;background:'+m.color+'"></i></div><div class="m" style="margin-top:4px">'+d+' of '+mt.length+' done</div></div><span class="chip g">'+o.length+' open</span>'+(late?'<span class="chip red">'+late+' late</span>':'')+'</div>';}).join(''):emptyMini('users','No team members yet','Add your first team member to start assigning work.','addmember','Add member'))+'</div>';
+ const up=open.filter(t=>t.due).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,7);
+ h+='<div class="card"><div class="ch"><h3>Deadlines</h3><span class="sp"></span><a href="#board" class="btn sm ghost">Board '+ic('arrow')+'</a></div>'+(up.length?up.map(t=>'<div class="li click" data-task="'+t.id+'"><span class="dot" style="background:'+cat(t.cat).color+'"></span><div style="flex:1;min-width:0"><div class="t" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(t.title)+'</div><div class="m">'+esc((mem(t.assignee)||{}).name||'Unassigned')+'</div></div>'+dueChip(t)+'</div>').join(''):'<div class="empty" style="padding:20px">No upcoming deadlines.</div>')+'</div></div>';
+ h+='<div class="grid g2" style="margin-top:18px">'+leaderboard()+'<div class="card"><div class="ch"><h3>Mission log</h3></div>'+(DB.activity.length?DB.activity.slice(0,8).map(a=>'<div class="li"><div class="tile" style="width:30px;height:30px;border-radius:9px;background:#f1f3f8;color:var(--muted)">'+ic('bolt','width:14px;height:14px')+'</div><div style="flex:1">'+esc(a.t)+'</div><span class="m">'+ago(a.at)+'</span></div>').join(''):'<div class="m" style="color:var(--muted)">Nothing yet — activity will show up here.</div>')+'</div></div>';
+ p.innerHTML=h;
+}
+function pbCard(c){const ts=DB.tasks.filter(t=>t.cat===c.id),o=ts.filter(t=>t.status!=='done').length,d=ts.length-o;
+ return '<div class="card pb" style="--pc:'+c.color+'" data-go="#pb/'+c.id+'"><div style="display:flex;align-items:center;gap:10px"><div class="tile" style="background:'+tint(c.color)+';color:'+c.color+'">'+ic(c.icon)+'</div><span class="sp"></span>'+(o?'<span class="chip g">'+o+' open</span>':'')+'</div><div><h4>'+esc(c.name)+'</h4><p>'+esc(c.short)+'</p></div><div class="ft"><div style="flex:1"><div class="bar"><i style="width:'+(ts.length?d/ts.length*100:0)+'%;background:'+c.color+'"></i></div><div style="margin-top:5px">'+d+'/'+ts.length+' tasks done</div></div>'+(isAdmin()?'<button class="btn sm" data-a="assign" data-cat="'+c.id+'">'+ic('plus')+'Assign</button>':'')+'</div></div>';}
+function emptyMini(i,t,s,a,b){return '<div class="empty"><div class="eic">'+ic(i)+'</div><b>'+t+'</b>'+s+(a?'<div style="margin-top:12px"><button class="btn pri sm" data-a="'+a+'">'+ic('plus')+b+'</button></div>':'')+'</div>';}
+
+/* ========== board ========== */
+function boardTasks(){
+ const f=UI.f;let ts=DB.tasks.slice();
+ if(!isAdmin())ts=ts.filter(t=>t.assignee===me().id);else if(f.member)ts=ts.filter(t=>(t.assignee||'')===(f.member==='none'?'':f.member));
+ if(f.cat)ts=ts.filter(t=>t.cat===f.cat);if(f.pri)ts=ts.filter(t=>t.priority===f.pri);
+ if(f.q){const q=f.q.toLowerCase();ts=ts.filter(t=>(t.title+' '+(t.desc||'')).toLowerCase().includes(q));}
+ const po={high:0,medium:1,low:2};return ts.sort((a,b)=>(po[a.priority]-po[b.priority])||String(a.due||'9').localeCompare(String(b.due||'9')));
+}
+function renderBoard(p){
+ const ts=boardTasks(),f=UI.f;
+ let h='<div class="filters">'+(isAdmin()?'<select class="sel" data-f="member"><option value="">All members</option>'+DB.members.map(m=>'<option value="'+m.id+'" '+(f.member===m.id?'selected':'')+'>'+esc(m.name)+'</option>').join('')+'<option value="none" '+(f.member==='none'?'selected':'')+'>Unassigned</option></select>':'')+
+  '<select class="sel" data-f="cat"><option value="">All playbooks</option>'+CATS.map(c=>'<option value="'+c.id+'" '+(f.cat===c.id?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>'+
+  '<select class="sel" data-f="pri"><option value="">Any priority</option>'+PRI.map(x=>'<option value="'+x[0]+'" '+(f.pri===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select>'+
+  ((f.member||f.cat||f.pri||f.q)?'<button class="btn sm ghost" data-a="clearf">'+ic('x')+'Clear filters</button>':'')+'<span class="sp"></span><span style="color:var(--muted);font-size:13px">'+ts.length+' tasks</span></div>';
+ h+='<div class="board">'+STATUS.map(([k,l,c])=>{const cs=ts.filter(t=>t.status===k);return '<div class="col" data-col="'+k+'"><div class="colh" style="--cc:'+c+'"><span class="bang">'+l+'</span><span class="n">'+cs.length+'</span><span class="sp"></span>'+(isAdmin()&&k==='todo'?'<button class="iconbtn" style="width:26px;height:26px" data-a="assign" title="Assign task">'+ic('plus','width:15px;height:15px')+'</button>':'')+'</div>'+cs.map(taskCard).join('')+(cs.length?'':'<div style="text-align:center;color:var(--faint);font-size:12.5px;padding:24px 8px">Drop missions here</div>')+'</div>';}).join('')+'</div>';
+ p.innerHTML=h;
+ $$('.tc').forEach(c=>{c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',c.dataset.task);c.classList.add('drag');});c.addEventListener('dragend',()=>c.classList.remove('drag'));});
+ $$('.col').forEach(col=>{col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('over');});col.addEventListener('dragleave',e=>{if(!col.contains(e.relatedTarget))col.classList.remove('over');});col.addEventListener('drop',e=>{e.preventDefault();col.classList.remove('over');setStatus(e.dataTransfer.getData('text/plain'),col.dataset.col);});});
+}
+function taskCard(t){const c=cat(t.cat),m=mem(t.assignee);
+ return '<div class="tc" style="--tcc:'+c.color+'" draggable="true" data-task="'+t.id+'"><div class="row">'+catChip(c)+'<span class="sp"></span>'+priDot(t.priority)+'</div><div class="tt">'+esc(t.title)+'</div><div class="row">'+dueChip(t)+ckProg(t)+((t.updates||[]).length?'<span class="chip g">'+ic('msg')+t.updates.length+'</span>':'')+'<span class="sp"></span>'+av(m,'sm')+'</div></div>';}
+function setStatus(id,s){const t=DB.tasks.find(x=>x.id===id);if(!t||t.status===s)return;const old=t.status;t.status=s;t.doneAt=s==='done'?today():'';act((who())+' moved "'+t.title+'" to '+STATUS.find(x=>x[0]===s)[1]);save();render();if(s==='done'&&old!=='done')celebrate(t);}
+const who=()=>isAdmin()?'Admin':me().name;
+
+/* ========== playbooks ========== */
+function renderPlaybooks(p){p.innerHTML='<div class="grid g4" style="margin-top:8px">'+PB.map(pbCard).join('')+'</div><div class="card" style="margin-top:18px;display:flex;gap:14px;align-items:center"><div class="tile" style="background:var(--brand-soft);color:var(--brand)">'+ic('bulb')+'</div><div><b>The one rule behind every playbook</b><div style="color:var(--muted);font-size:13px">Let students experience our value before we ask them to buy. Distribution is not cold selling — it\'s building trust through colleges, partners, communities, content and useful products.</div></div></div>';}
+function renderPlaybook(p,id){
+ const c=PB.find(x=>x.id===id);if(!c){location.hash='#playbooks';return;}
+ const tab=UI.pbTab;
+ let h='<div class="pbhero" style="background:'+c.color+'"><div class="sticker">'+burst('#ffd60a','#0b1026',12,72,54,78)+'<span>'+SFX[c.id]+'</span></div><div class="tile">'+ic(c.icon)+'</div><div style="position:relative;z-index:1;flex:1"><h2>'+esc(c.name)+'</h2><p>'+esc(c.why)+'</p></div>'+(isAdmin()?'<button class="btn pri" style="position:relative;z-index:3" data-a="assign" data-cat="'+c.id+'">'+ic('plus')+'Assign mission</button>':'')+'</div>';
+ h+='<div class="tabs">'+[['how','How to do it'],['dd','Do\'s & don\'ts'],['know','Knowledge'],['script','Script / template'],['kpi','Targets']].map(([k,l])=>'<button class="tab '+(tab===k?'on':'')+'" data-tab="'+k+'">'+l+'</button>').join('')+'</div>';
+ h+='<div class="grid g21"><div class="card">';
+ if(tab==='how')h+='<div class="ch"><h3>Step-by-step</h3><span class="s">'+c.steps.length+' steps</span></div><div class="steps">'+c.steps.map((s,i)=>'<div class="step"><div class="num" style="background:'+tint(c.color)+';color:'+c.color+'">'+(i+1)+'</div><div><b>'+esc(s[0])+'</b><span style="white-space:pre-line">'+esc(s[1])+'</span></div></div>').join('')+'</div>';
+ if(tab==='dd')h+='<div class="dd"><div><div class="ch"><h3 style="color:var(--ok)">Do</h3></div><ul class="dl">'+c.dos.map(x=>'<li>'+ic('thumb','color:var(--ok)')+esc(x)+'</li>').join('')+'</ul></div><div><div class="ch"><h3 style="color:var(--bad)">Don\'t</h3></div><ul class="dl">'+c.donts.map(x=>'<li>'+ic('ban','color:var(--bad)')+esc(x)+'</li>').join('')+'</ul></div></div>';
+ if(tab==='know')h+='<div class="ch"><h3>Useful knowledge</h3></div>'+c.knowledge.map(k=>'<div class="kn" style="border-color:'+c.color+'"><b>'+esc(k[0])+'</b><div>'+esc(k[1])+'</div></div>').join('');
+ if(tab==='script')h+='<div class="ch"><h3>'+esc(c.script.title)+'</h3><span class="s">Replace the [brackets] before using</span></div><div class="script"><button class="btn sm" data-a="copy">'+ic('copy')+'Copy</button><span id="scr">'+esc(c.script.body)+'</span></div>';
+ if(tab==='kpi')h+='<div class="ch"><h3>Targets to aim for</h3><span class="s">Starting targets — adjust after the first month</span></div><div class="tw"><table class="tbl"><thead><tr><th>Metric</th><th>Target</th></tr></thead><tbody>'+c.kpis.map(k=>'<tr><td>'+esc(k[0])+'</td><td><b>'+esc(k[1])+'</b></td></tr>').join('')+'</tbody></table></div>';
+ h+='</div><div>';
+ h+='<div class="card"><div class="ch">'+ic('bolt','color:'+c.color)+'<h3>Ready-made missions</h3></div>'+c.templates.map((t,i)=>'<div class="tpl"><div style="flex:1"><div class="t">'+esc(t.t)+'</div><div class="m">'+esc(t.d)+' · '+t.cl.length+' checklist steps</div></div>'+(isAdmin()?'<button class="btn sm" data-a="assign" data-cat="'+c.id+'" data-tpl="'+i+'">Assign</button>':'')+'</div>').join('')+'</div>';
+ const ts=DB.tasks.filter(t=>t.cat===c.id&&(isAdmin()||t.assignee===me().id));
+ h+='<div class="card" style="margin-top:18px"><div class="ch"><h3>'+(isAdmin()?'Missions in this playbook':'Your missions here')+'</h3><span class="s">'+ts.filter(t=>t.status!=='done').length+' open</span></div>'+(ts.length?ts.slice(0,8).map(t=>'<div class="li click" data-task="'+t.id+'">'+av(mem(t.assignee),'sm')+'<div style="flex:1;min-width:0"><div class="t" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(t.title)+'</div><div class="m">'+STATUS.find(s=>s[0]===t.status)[1]+'</div></div>'+dueChip(t)+'</div>').join(''):'<div style="color:var(--muted);font-size:13px">No tasks yet.</div>')+'</div>';
+ h+='</div></div>';
+ p.innerHTML=h;
+}
+
+/* ========== team ========== */
+function renderTeam(p){
+ if(!DB.members.length){p.innerHTML='<div class="card" style="margin-top:8px">'+emptyMini('users','No team members yet','Add members in the Admin panel to start assigning tasks.','addmember','Add member')+'</div>';return;}
+ p.innerHTML='<div class="grid g3" style="margin-top:8px">'+DB.members.map(m=>{const mt=DB.tasks.filter(t=>t.assignee===m.id),o=mt.filter(t=>t.status!=='done'),late=o.filter(overdue).length;const cats=[...new Set(o.map(t=>t.cat))];
+  return '<div class="card mc"><div class="top">'+av(m,'lg')+'<div style="flex:1;min-width:0"><div class="nm">'+esc(m.name)+'</div><div class="rl">'+esc(m.role||'Team member')+'</div><div style="margin-top:5px">'+rankChip(m.id)+' <b class="bang" style="font-size:17px">'+xpOf(m.id)+' XP</b></div></div><button class="iconbtn" data-a="editmember" data-id="'+m.id+'" title="Edit">'+ic('edit')+'</button></div>'+
+  '<div class="mstats"><div><b>'+o.length+'</b><span>Open</span></div><div><b style="color:'+(late?'var(--bad)':'inherit')+'">'+late+'</b><span>Overdue</span></div><div><b>'+(mt.length-o.length)+'</b><span>Done</span></div></div>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;min-height:24px">'+(cats.length?cats.map(x=>catChip(cat(x))).join(''):'<span style="color:var(--faint);font-size:12.5px">No open work</span>')+'</div>'+
+  '<div style="font-size:12.5px;color:var(--muted)">'+(m.email?esc(m.email)+'<br>':'')+esc(m.phone||'')+'</div>'+
+  '<div style="display:flex;gap:8px"><button class="btn sm" style="flex:1;justify-content:center" data-go="#mytasks" data-mm="'+m.id+'">'+ic('list')+'View tasks</button><button class="btn sm pri" style="flex:1;justify-content:center" data-a="assign" data-mem="'+m.id+'">'+ic('plus')+'Assign</button></div></div>';}).join('')+'</div>';
+}
+
+/* ========== my tasks ========== */
+function renderMy(p){
+ let m=me();
+ if(isAdmin()){if(!UI.myMember||!mem(UI.myMember))UI.myMember=(DB.members[0]||{}).id||'';m=mem(UI.myMember);}
+ let h='';
+ if(isAdmin())h+='<div class="filters"><div class="pick">'+DB.members.map(x=>'<div class="pk '+(UI.myMember===x.id?'on':'')+'" data-mm2="'+x.id+'">'+av(x,'sm')+esc(x.name)+'</div>').join('')+'</div></div>';
+ if(!m){p.innerHTML=h+'<div class="card">'+emptyMini('users','No team members yet','Add members first.','addmember','Add member')+'</div>';return;}
+ const mine=DB.tasks.filter(t=>t.assignee===m.id),t0=today();
+ const open=mine.filter(t=>t.status!=='done');
+ h+='<div class="card" style="display:flex;gap:16px;align-items:center;margin-top:'+(isAdmin()?'0':'8px')+'">'+av(m,'lg')+'<div style="flex:1"><div style="font-weight:700;font-size:17px">'+esc(m.name)+'</div><div style="color:var(--muted);font-size:13px">'+esc(m.role||'')+'</div><div style="margin-top:5px">'+rankChip(m.id)+' <b class="bang" style="font-size:18px">'+xpOf(m.id)+' XP</b></div></div>'+
+  [['Open',open.length,'var(--ink)'],['Overdue',open.filter(overdue).length,'var(--bad)'],['Done',mine.length-open.length,'var(--ok)']].map(([l,v,c])=>'<div style="text-align:center;padding:0 14px"><div style="font-size:22px;font-weight:800;color:'+c+'">'+v+'</div><div style="font-size:12px;color:var(--muted)">'+l+'</div></div>').join('')+
+  '<div class="seg"><button class="'+(UI.myFilter==='open'?'on':'')+'" data-myf="open">Open</button><button class="'+(UI.myFilter==='done'?'on':'')+'" data-myf="done">Done</button></div></div>';
+ if(UI.myFilter==='done'){const d=mine.filter(t=>t.status==='done');h+='<div style="margin-top:18px">'+(d.length?d.map(myRow).join(''):'<div class="empty">No completed tasks yet.</div>')+'</div>';}
+ else{
+  const groups=[['Overdue',open.filter(overdue),'var(--bad)'],['Today',open.filter(t=>t.due===t0),'var(--warn)'],['This week',open.filter(t=>t.due&&t.due>t0&&t.due<=addDays(t0,7)),'var(--brand)'],['Later',open.filter(t=>t.due&&t.due>addDays(t0,7)),'var(--muted)'],['No date',open.filter(t=>!t.due),'var(--muted)']];
+  h+='<div style="margin-top:18px">';
+  if(!open.length)h+='<div class="card"><div class="empty"><div class="eic" style="background:var(--ok-soft);color:var(--ok)">'+ic('check')+'</div><b>All missions complete!</b>The city is safe — no open missions right now.</div></div>';
+  groups.forEach(([l,arr,c])=>{if(!arr.length)return;h+='<div class="grp"><div class="lbl" style="color:'+c+'">'+l+' <span class="chip g">'+arr.length+'</span></div>'+arr.map(myRow).join('')+'</div>';});
+  h+='</div>';
+ }
+ p.innerHTML=h;
+}
+function myRow(t){const c=cat(t.cat),st=STATUS.find(s=>s[0]===t.status);
+ return '<div class="mt '+(t.status==='done'?'done':'')+'" data-task="'+t.id+'"><div class="cb" data-a="toggledone" data-id="'+t.id+'" title="Mark done">'+ic('check')+'</div><div style="flex:1;min-width:0"><div class="tt">'+esc(t.title)+'</div><div class="m">'+catChip(c)+'<span class="chip g"><span class="dot" style="background:'+st[2]+'"></span>'+st[1]+'</span>'+dueChip(t)+ckProg(t)+'</div></div>'+priDot(t.priority)+ic('arrow','color:var(--faint)')+'</div>';}
+
+/* ========== admin ========== */
+function renderAdmin(p){
+ const tb=UI.adminTab;
+ let h='<div class="tabs" style="margin-top:8px">'+[['assign','Assign tasks'],['members','Team members'],['tasks','All tasks'],['data','Data & backup']].map(([k,l])=>'<button class="tab '+(tb===k?'on':'')+'" data-atab="'+k+'">'+l+'</button>').join('')+'</div>';
+ if(tb==='assign'){h+='<div class="grid g21"><div class="card"><div class="ch"><h3>Launch a new mission</h3><span class="s">Pick a playbook → pick a ready template or write your own</span></div><div id="af"></div></div><div><div class="card"><div class="ch"><h3>How assigning works</h3></div><div class="li">'+ic('book','color:var(--brand)')+'<div style="font-size:13px">Every task is linked to a playbook — the assignee sees the full <b>how-to</b> inside the task.</div></div><div class="li">'+ic('list','color:var(--brand)')+'<div style="font-size:13px">Template steps become a <b>checklist</b> the member ticks off.</div></div><div class="li">'+ic('users','color:var(--brand)')+'<div style="font-size:13px">Select several members to give each one <b>their own copy</b>.</div></div><div class="li">'+ic('msg','color:var(--brand)')+'<div style="font-size:13px">Members post <b>updates</b> on the task; you see them in activity.</div></div></div></div></div>';}
+ if(tb==='members'){
+  h+='<div class="grid g21"><div class="card"><div class="ch"><h3>Team members</h3><span class="s">'+DB.members.length+' people</span></div>'+(DB.members.length?'<div class="tw"><table class="tbl"><thead><tr><th>Member</th><th>Role</th><th>Contact</th><th>Open</th><th></th></tr></thead><tbody>'+DB.members.map(m=>'<tr><td><div style="display:flex;gap:10px;align-items:center">'+av(m,'sm')+'<b>'+esc(m.name)+'</b></div></td><td>'+esc(m.role||'')+'</td><td style="font-size:12.5px;color:var(--muted)">'+esc(m.email||'')+'<br>'+esc(m.phone||'')+'</td><td>'+DB.tasks.filter(t=>t.assignee===m.id&&t.status!=='done').length+'</td><td style="text-align:right;white-space:nowrap"><button class="iconbtn" data-a="editmember" data-id="'+m.id+'" title="Edit">'+ic('edit')+'</button><button class="iconbtn" data-a="delmember" data-id="'+m.id+'" title="Remove">'+ic('trash')+'</button></td></tr>').join('')+'</tbody></table></div>':emptyMini('users','No members yet','Use the form to add your first team member.'))+'</div><div class="card"><div class="ch"><h3>Add team member</h3></div>'+memberForm({})+'<div style="margin-top:14px;display:flex;justify-content:flex-end"><button class="btn pri" data-a="savemember">'+ic('userplus')+'Add member</button></div></div></div>';
+ }
+ if(tb==='tasks'){
+  const ts=DB.tasks.slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  h+='<div class="card">'+(ts.length?'<div class="tw"><table class="tbl"><thead><tr><th>Task</th><th>Playbook</th><th>Assignee</th><th>Status</th><th>Due</th><th></th></tr></thead><tbody>'+ts.map(t=>'<tr style="cursor:pointer" data-task="'+t.id+'"><td><b>'+esc(t.title)+'</b></td><td>'+catChip(cat(t.cat))+'</td><td><div style="display:flex;gap:8px;align-items:center">'+av(mem(t.assignee),'sm')+esc((mem(t.assignee)||{}).name||'Unassigned')+'</div></td><td>'+STATUS.find(s=>s[0]===t.status)[1]+'</td><td>'+dueChip(t)+'</td><td style="text-align:right"><button class="iconbtn" data-a="deltask" data-id="'+t.id+'">'+ic('trash')+'</button></td></tr>').join('')+'</tbody></table></div>':emptyMini('list','No tasks yet','Assign your first task.','assign','Assign task'))+'</div>';
+ }
+ if(tb==='data'){
+  h+='<div class="grid g2"><div class="card"><div class="ch"><h3>Backup & restore</h3></div><p style="color:var(--muted);font-size:13px;margin-top:0">Everything is saved in this browser on this computer. Download a backup regularly — you can restore it on any computer.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" data-a="backup">'+ic('down')+'Download backup</button><button class="btn" data-a="restore">'+ic('up')+'Restore backup</button></div></div><div class="card"><div class="ch"><h3>Demo & reset</h3></div><p style="color:var(--muted);font-size:13px;margin-top:0">Load a demo team with sample tasks to try things out, or wipe everything.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-a="demo">'+ic('sparkle')+'Load demo data</button><button class="btn danger" data-a="reset">'+ic('trash')+'Erase everything</button></div></div></div>';
+ }
+ p.innerHTML=h;
+ if(tb==='assign')mountAssign($('#af'),{});
+}
+function memberForm(m){
+ const col=m.color||MCOLORS[DB.members.length%MCOLORS.length];
+ return '<div class="fgrid" id="mf"><div class="fg full"><label>Full name *</label><input class="inp" id="m_name" value="'+esc(m.name||'')+'" placeholder="e.g. Priya Sharma"></div>'+
+ '<div class="fg full"><label>Role</label><input class="inp" id="m_role" list="roles" value="'+esc(m.role||'')+'" placeholder="e.g. Institutional Growth Executive"><datalist id="roles">'+['Institutional Growth Executive','Commercial Partnership Executive','Community Growth Executive','Career Counsellor','Content Creator','Tele-caller','Business Head'].map(r=>'<option value="'+r+'">').join('')+'</datalist></div>'+
+ '<div class="fg"><label>Email</label><input class="inp" id="m_email" type="email" value="'+esc(m.email||'')+'"></div><div class="fg"><label>Phone</label><input class="inp" id="m_phone" value="'+esc(m.phone||'')+'"></div>'+
+ '<div class="fg full"><label>Colour</label><div class="colors">'+MCOLORS.map(c=>'<div class="sw '+(c===col?'on':'')+'" style="background:'+c+'" data-sw="'+c+'"></div>').join('')+'</div><input type="hidden" id="m_color" value="'+col+'"></div></div>';
+}
+function readMember(){const name=$('#m_name').value.trim();if(!name){$('#m_name').focus();$('#m_name').style.borderColor='var(--bad)';return null;}return{name,role:$('#m_role').value.trim(),email:$('#m_email').value.trim(),phone:$('#m_phone').value.trim(),color:$('#m_color').value};}
+
+/* ========== assign form (used in admin + modal) ========== */
+function mountAssign(root,pre,onDone){
+ const st={cat:pre.cat||'college',tpl:pre.tpl!=null?+pre.tpl:'',members:pre.mem?[pre.mem]:[],pri:'medium'};
+ const draw=()=>{
+  const c=cat(st.cat);const tp=c.templates||[];
+  root.innerHTML='<div class="fg" style="margin-bottom:16px"><label>Playbook</label><div class="catpick">'+CATS.map(x=>'<div class="cp '+(st.cat===x.id?'on':'')+'" style="'+(st.cat===x.id?'color:'+x.color:'')+'" data-cp="'+x.id+'"><div class="tile" style="background:'+tint(x.color)+';color:'+x.color+'">'+ic(x.icon)+'</div><span style="color:var(--ink)">'+esc(x.name)+'</span></div>').join('')+'</div></div>'+
+  (tp.length?'<div class="fg" style="margin-bottom:16px"><label>Start from a ready-made task</label><select class="inp" id="a_tpl"><option value="">— Write my own —</option>'+tp.map((t,i)=>'<option value="'+i+'" '+(st.tpl===i?'selected':'')+'>'+esc(t.t)+'</option>').join('')+'</select></div>':'')+
+  '<div class="fgrid"><div class="fg full"><label>Task title *</label><input class="inp" id="a_title" placeholder="What needs to be done?"></div>'+
+  '<div class="fg full"><label>Description</label><textarea class="inp" id="a_desc" placeholder="Context, targets, links…"></textarea></div>'+
+  '<div class="fg full"><label>Assign to * <span style="font-weight:400;color:var(--muted)">— pick one or more (each gets their own copy)</span></label><div class="pick">'+(DB.members.length?DB.members.map(m=>'<div class="pk '+(st.members.includes(m.id)?'on':'')+'" data-pm="'+m.id+'">'+av(m,'sm')+esc(m.name)+'</div>').join(''):'<span style="color:var(--muted);font-size:13px">No team members yet — <a href="#admin" data-a="addmember">add one first</a>.</span>')+'</div></div>'+
+  '<div class="fg"><label>Due date</label><input class="inp" type="date" id="a_due"></div><div class="fg"><label>Priority</label><select class="inp" id="a_pri">'+PRI.map(x=>'<option value="'+x[0]+'" '+(st.pri===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></div>'+
+  '<div class="fg full"><label>Checklist <span style="font-weight:400;color:var(--muted)">— one step per line</span></label><textarea class="inp" id="a_cl" style="min-height:120px" placeholder="Step 1\nStep 2"></textarea>'+(c.steps?'<div><button class="btn sm ghost" data-fillsteps="1" type="button">'+ic('list')+'Use the playbook\'s steps as checklist</button></div>':'')+'</div></div>'+
+  '<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;align-items:center"><span class="err" id="a_err"></span>'+(onDone?'<button class="btn" data-close>Cancel</button>':'')+'<button class="btn pri" id="a_go">'+ic('bolt')+'Launch mission</button></div>';
+  applyTpl(false);
+ };
+ const applyTpl=(force)=>{const c=cat(st.cat),t=(c.templates||[])[st.tpl];const ti=$('#a_title',root);
+  if(t){ti.value=t.t;$('#a_desc',root).value=t.d;$('#a_cl',root).value=t.cl.join('\n');$('#a_due',root).value=addDays(today(),t.days||3);}
+  else if(force){ti.value='';$('#a_desc',root).value='';$('#a_cl',root).value='';}
+  if(!$('#a_due',root).value)$('#a_due',root).value=addDays(today(),3);};
+ root.onclick=e=>{
+  const cp=e.target.closest('[data-cp]');if(cp){st.cat=cp.dataset.cp;st.tpl='';draw();return;}
+  const pm=e.target.closest('[data-pm]');if(pm){const id=pm.dataset.pm;st.members=st.members.includes(id)?st.members.filter(x=>x!==id):[...st.members,id];pm.classList.toggle('on');return;}
+  if(e.target.closest('[data-fillsteps]')){$('#a_cl',root).value=cat(st.cat).steps.map(s=>s[0]).join('\n');return;}
+  if(e.target.closest('#a_go')){
+   const title=$('#a_title',root).value.trim();
+   if(!title){$('#a_err',root).textContent='Please add a title.';return;}
+   if(!st.members.length){$('#a_err',root).textContent='Pick at least one team member.';return;}
+   const cl=$('#a_cl',root).value.split('\n').map(x=>x.trim()).filter(Boolean);
+   st.members.forEach(mid=>{DB.tasks.push({id:uid(),title,cat:st.cat,desc:$('#a_desc',root).value.trim(),assignee:mid,status:'todo',priority:$('#a_pri',root).value,due:$('#a_due',root).value,checklist:cl.map(t=>({id:uid(),t,d:false})),updates:[],createdAt:new Date().toISOString(),doneAt:''});});
+   act('Admin assigned "'+title+'" to '+st.members.map(id=>mem(id).name).join(', '));save();
+   toast('Mission assigned to '+st.members.length+' member'+(st.members.length>1?'s':''));
+   if(onDone)onDone();else{st.tpl='';st.members=[];draw();render();}
+  }
+ };
+ root.onchange=e=>{if(e.target.id==='a_tpl'){st.tpl=e.target.value===''?'':+e.target.value;applyTpl(true);}if(e.target.id==='a_pri')st.pri=e.target.value;};
+ draw();
+}
+function openAssign(pre){
+ if(!DB.members.length){openMember();toast('Add a team member first');return;}
+ $('#modal').innerHTML='<div class="mh"><h3>Assign a mission</h3><span class="sp"></span><button class="iconbtn" data-close>'+ic('x')+'</button></div><div class="mb" id="am"></div>';
+ $('#ov').classList.add('show');
+ mountAssign($('#am'),pre||{},()=>{closeModal();render();});
+}
+function openMember(id){
+ const m=id?mem(id):{};
+ $('#modal').innerHTML='<div class="mh"><h3>'+(id?'Edit team member':'Add team member')+'</h3><span class="sp"></span><button class="iconbtn" data-close>'+ic('x')+'</button></div><div class="mb">'+memberForm(m)+'</div><div class="mf">'+(id?'<button class="btn danger" data-a="delmember" data-id="'+id+'" style="margin-right:auto">'+ic('trash')+'Remove</button>':'')+'<button class="btn" data-close>Cancel</button><button class="btn pri" data-a="savemember" data-id="'+(id||'')+'">'+(id?'Save changes':'Add member')+'</button></div>';
+ $('#ov').classList.add('show');setTimeout(()=>$('#m_name').focus(),50);
+}
+function closeModal(){$('#ov').classList.remove('show');$('#modal').innerHTML='';}
+$('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')closeModal();});
+
+/* ========== task drawer ========== */
+function openTask(id){UI.open=id;renderDrawer();$('#dw').classList.add('show');$('#dwbg').classList.add('show');}
+function closeTask(){UI.open=null;$('#dw').classList.remove('show');$('#dwbg').classList.remove('show');}
+$('#dwbg').onclick=closeTask;
+$('#boom').onclick=()=>$('#boom').classList.remove('show');
+function renderDrawer(){
+ const t=DB.tasks.find(x=>x.id===UI.open);if(!t){closeTask();return;}
+ const c=cat(t.cat),adm=isAdmin();
+ const cl=t.checklist||[],dn=cl.filter(x=>x.d).length;
+ let h='<div class="dwh"><div style="display:flex;align-items:center;gap:8px">'+catChip(c)+'<span class="sp"></span>'+(adm?'<button class="iconbtn" data-a="deltask" data-id="'+t.id+'" title="Delete">'+ic('trash')+'</button>':'')+'<button class="iconbtn" data-a="closetask">'+ic('x')+'</button></div>'+
+  '<input class="ttl" id="t_title" value="'+esc(t.title)+'" '+(adm?'':'readonly')+'></div><div class="dwb">';
+ h+='<div class="props"><div class="k">'+ic('flag')+'Status</div><select id="t_status">'+STATUS.map(s=>'<option value="'+s[0]+'" '+(t.status===s[0]?'selected':'')+'>'+s[1]+'</option>').join('')+'</select>'+
+  '<div class="k">'+ic('user')+'Assignee</div>'+(adm?'<select id="t_assignee"><option value="">Unassigned</option>'+DB.members.map(m=>'<option value="'+m.id+'" '+(t.assignee===m.id?'selected':'')+'>'+esc(m.name)+'</option>').join('')+'</select>':'<div style="display:flex;gap:8px;align-items:center">'+av(mem(t.assignee),'sm')+esc((mem(t.assignee)||{}).name||'')+'</div>')+
+  '<div class="k">'+ic('cal')+'Due date</div>'+(adm?'<input type="date" id="t_due" value="'+esc(t.due||'')+'">':'<div>'+dueChip(t)+'</div>')+
+  '<div class="k">'+ic('alert')+'Priority</div>'+(adm?'<select id="t_pri">'+PRI.map(x=>'<option value="'+x[0]+'" '+(t.priority===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select>':'<div style="display:flex;gap:8px;align-items:center">'+priDot(t.priority)+(PRI.find(x=>x[0]===t.priority)||PRI[1])[1]+'</div>')+'</div>';
+ h+='<div class="lbl">Description</div>'+(adm?'<textarea class="inp" id="t_desc" placeholder="Add details…">'+esc(t.desc||'')+'</textarea>':'<div style="font-size:13.5px;color:var(--ink2);white-space:pre-wrap">'+(esc(t.desc)||'<span style="color:var(--faint)">No description.</span>')+'</div>');
+ h+='<div class="lbl">Checklist '+(cl.length?'<span class="chip '+(dn===cl.length?'grn':'g')+'">'+dn+'/'+cl.length+'</span>':'')+'</div>'+(cl.length?'<div class="bar" style="margin-bottom:8px"><i style="width:'+dn/cl.length*100+'%;background:var(--ok)"></i></div>':'')+'<div class="ckl">'+cl.map(x=>'<div class="ck '+(x.d?'d':'')+'" data-ck="'+x.id+'"><div class="bx">'+ic('check')+'</div><span>'+esc(x.t)+'</span>'+(adm?'<button class="iconbtn x" style="width:24px;height:24px" data-ckdel="'+x.id+'">'+ic('x','width:13px;height:13px')+'</button>':'')+'</div>').join('')+'</div><div style="display:flex;gap:8px;margin-top:8px"><input class="inp" id="t_newck" placeholder="Add a step…"><button class="btn sm" data-a="addck">'+ic('plus')+'</button></div>';
+ if(c.steps)h+='<div class="lbl">How to do it</div><div class="howto" style="background:'+tint(c.color,'12')+'"><b style="color:'+c.color+'">'+esc(c.name)+' — key steps</b><ol>'+c.steps.map(s=>'<li><b>'+esc(s[0])+'</b></li>').join('')+'</ol><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-go="#pb/'+c.id+'" data-closefirst="1">'+ic('book')+'Open full playbook</button><button class="btn sm" data-a="showscript" data-cat="'+c.id+'">'+ic('copy')+'Script / template</button></div><div style="margin-top:10px;font-size:12.5px;color:var(--ink2)"><b style="color:var(--bad)">Avoid:</b> '+esc(c.donts.slice(0,3).join(' · '))+'</div></div>';
+ h+='<div class="lbl">Updates</div>'+(t.updates||[]).map(u=>{const m=DB.members.find(x=>x.name===u.by);return '<div class="upd">'+(m?av(m,'sm'):'<div class="av sm" style="background:#0f172a">AD</div>')+'<div class="bb"><div class="w"><b>'+esc(u.by)+'</b> · '+ago(u.at)+'</div>'+esc(u.t)+'</div></div>';}).join('')+
+  '<div style="display:flex;gap:8px"><input class="inp" id="t_upd" placeholder="Post an update — progress, blocker, result…"><button class="btn pri sm" data-a="postupd">Post</button></div>';
+ h+='<div style="font-size:12px;color:var(--faint);margin-top:22px">Created '+new Date(t.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+'</div></div>';
+ $('#dw').innerHTML=h;
+ const upd=(k,v,msg)=>{t[k]=v;if(msg)act(msg);save();render();};
+ $('#t_status').onchange=e=>{setStatus(t.id,e.target.value);};
+ if(adm){
+  $('#t_title').onchange=e=>{if(e.target.value.trim())upd('title',e.target.value.trim());};
+  $('#t_assignee').onchange=e=>upd('assignee',e.target.value,'Admin reassigned "'+t.title+'" to '+((mem(e.target.value)||{}).name||'nobody'));
+  $('#t_due').onchange=e=>upd('due',e.target.value);
+  $('#t_pri').onchange=e=>upd('priority',e.target.value);
+  $('#t_desc').onchange=e=>upd('desc',e.target.value);
+ }
+ $('#t_newck').onkeydown=e=>{if(e.key==='Enter')addCk();};
+ $('#t_upd').onkeydown=e=>{if(e.key==='Enter')postUpd();};
+}
+function curTask(){return DB.tasks.find(x=>x.id===UI.open);}
+function addCk(){const t=curTask(),i=$('#t_newck');if(!t||!i.value.trim())return;(t.checklist=t.checklist||[]).push({id:uid(),t:i.value.trim(),d:false});save();render();setTimeout(()=>$('#t_newck')&&$('#t_newck').focus(),0);}
+function postUpd(){const t=curTask(),i=$('#t_upd');if(!t||!i.value.trim())return;(t.updates=t.updates||[]).push({by:who(),t:i.value.trim(),at:new Date().toISOString()});act(who()+' updated "'+t.title+'": '+i.value.trim().slice(0,60));save();render();toast('Update posted');}
+
+/* ========== global events ========== */
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-close]')){closeModal();return;}
+ const sw=e.target.closest('[data-sw]');if(sw){$$('.sw').forEach(x=>x.classList.remove('on'));sw.classList.add('on');$('#m_color').value=sw.dataset.sw;return;}
+ const ck=e.target.closest('[data-ckdel]');if(ck){const t=curTask();t.checklist=t.checklist.filter(x=>x.id!==ck.dataset.ckdel);save();render();return;}
+ const ci=e.target.closest('[data-ck]');if(ci){const t=curTask(),x=t.checklist.find(y=>y.id===ci.dataset.ck);x.d=!x.d;if(t.status==='todo'&&x.d){t.status='doing';act(who()+' started "'+t.title+'"');}save();render();if(t.checklist.every(y=>y.d)&&t.status!=='done')toast('All steps done — mark the task Done?');return;}
+ const tb=e.target.closest('[data-tab]');if(tb){UI.pbTab=tb.dataset.tab;render();return;}
+ const at=e.target.closest('[data-atab]');if(at){UI.adminTab=at.dataset.atab;render();return;}
+ const mf=e.target.closest('[data-myf]');if(mf){UI.myFilter=mf.dataset.myf;render();return;}
+ const mm2=e.target.closest('[data-mm2]');if(mm2){UI.myMember=mm2.dataset.mm2;render();return;}
+ const a=e.target.closest('[data-a]');
+ if(a){
+  const k=a.dataset.a,id=a.dataset.id;
+  if(k==='toggledone'){e.stopPropagation();const t=DB.tasks.find(x=>x.id===id);setStatus(id,t.status==='done'?'todo':'done');return;}
+  if(k==='assign'){e.stopPropagation();openAssign({cat:a.dataset.cat,tpl:a.dataset.tpl,mem:a.dataset.mem});return;}
+  if(k==='addmember'){e.preventDefault();openMember();return;}
+  if(k==='editmember'){openMember(id);return;}
+  if(k==='savemember'){const v=readMember();if(!v)return;if(id){Object.assign(mem(id),v);act('Admin updated '+v.name);toast('Saved');}else{DB.members.push(Object.assign({id:uid(),createdAt:new Date().toISOString()},v));act('Admin added '+v.name+' to the team');toast(v.name+' added to the team');}save();closeModal();render();return;}
+  if(k==='delmember'){const m=mem(id);const n=DB.tasks.filter(t=>t.assignee===id&&t.status!=='done').length;if(confirm('Remove '+m.name+'?'+(n?' Their '+n+' open task(s) will become unassigned.':''))){DB.members=DB.members.filter(x=>x.id!==id);DB.tasks.forEach(t=>{if(t.assignee===id)t.assignee='';});if(DB.viewAs===id)DB.viewAs='admin';act('Admin removed '+m.name);save();closeModal();render();}return;}
+  if(k==='deltask'){e.stopPropagation();const t=DB.tasks.find(x=>x.id===id);if(confirm('Delete "'+t.title+'"?')){DB.tasks=DB.tasks.filter(x=>x.id!==id);act('Admin deleted "'+t.title+'"');save();closeTask();render();}return;}
+  if(k==='closetask'){closeTask();return;}
+  if(k==='addck'){addCk();return;}
+  if(k==='postupd'){postUpd();return;}
+  if(k==='clearf'){UI.f={member:'',cat:'',pri:'',q:''};render();return;}
+  if(k==='copy'){copy($('#scr').textContent);return;}
+  if(k==='showscript'){const c=cat(a.dataset.cat);$('#modal').innerHTML='<div class="mh"><h3>'+esc(c.script.title)+'</h3><span class="sp"></span><button class="iconbtn" data-close>'+ic('x')+'</button></div><div class="mb"><div class="script"><button class="btn sm" data-a="copy">'+ic('copy')+'Copy</button><span id="scr">'+esc(c.script.body)+'</span></div></div>';$('#ov').classList.add('show');return;}
+  if(k==='demo'){loadDemo();return;}
+  if(k==='reset'){if(confirm('Erase ALL members, tasks and activity?')&&confirm('Are you sure? This cannot be undone.')){DB={members:[],tasks:[],activity:[],viewAs:'admin'};save();closeTask();location.hash='#dashboard';render();toast('Everything erased');}return;}
+  if(k==='backup'){const b=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='LP-Team-Hub-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();toast('Backup downloaded');return;}
+  if(k==='restore'){const f=$('#fileIn');f.value='';f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.members||!d.tasks)throw 0;if(confirm('Replace all current data with this backup?')){DB=Object.assign({members:[],tasks:[],activity:[],viewAs:'admin'},d);save();render();toast('Backup restored');}}catch(x){alert('That file is not an LP Team Hub backup.');}};r.readAsText(f.files[0]);};f.click();return;}
+ }
+ const tk=e.target.closest('[data-task]');if(tk&&!e.target.closest('button,select,input')){openTask(tk.dataset.task);return;}
+ const go=e.target.closest('[data-go]');if(go){if(go.dataset.mm)UI.myMember=go.dataset.mm;if(go.dataset.closefirst)closeTask();location.hash=go.dataset.go;if(go.dataset.mm&&route()==='mytasks')render();return;}
+});
+document.addEventListener('change',e=>{const f=e.target.dataset.f;if(f){UI.f[f]=e.target.value;render();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#ov').classList.contains('show'))closeModal();else closeTask();}});
+function copy(t){const done=()=>toast('Copied to clipboard');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,fb);else fb();function fb(){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');done();}catch(_){}x.remove();}}
+
+/* ========== demo ========== */
+function loadDemo(){
+ if(DB.members.length&&!confirm('Add a demo team and sample tasks to your existing data?'))return;
+ const ms=[['Priya Sharma','Institutional Growth Executive','#4f46e5'],['Rahul Mehta','Commercial Partnership Executive','#0d9488'],['Sneha Patil','Community Growth Executive','#d97706'],['Aman Khan','Content Creator','#ea580c'],['Neha Iyer','Career Counsellor & Tele-caller','#16a34a']].map(([n,r,c])=>{const m={id:uid(),name:n,role:r,color:c,email:n.split(' ')[0].toLowerCase()+'@learnprofessional.in',phone:'',createdAt:new Date().toISOString()};DB.members.push(m);return m;});
+ const t0=today();
+ const mk=(cid,ti,mi,status,dd,done)=>{const c=cat(cid),tp=c.templates[ti];const cl=tp.cl.map((t,i)=>({id:uid(),t,d:i<(done||0)}));DB.tasks.push({id:uid(),title:tp.t.replace('[College]','Demo Institute of Technology').replace('[Partner]','Demo Code Academy').replace('[Institute]','Demo Code Academy').replace('[Area]','Thane').replace('[Batch]','Full Stack Batch 1').replace('[Creator/Community]','AI Builders Mumbai'),cat:cid,desc:tp.d,assignee:ms[mi].id,status,priority:['high','medium','low'][(ti+mi)%3],due:addDays(t0,dd),checklist:cl,updates:[],createdAt:new Date(Date.now()-86400000*(3+ti)).toISOString(),doneAt:status==='done'?addDays(t0,-1):''});};
+ mk('college',0,0,'doing',2,3);mk('college',1,0,'todo',5);mk('college',4,0,'todo',-1,1);mk('college',5,0,'done',-2,5);
+ mk('partner',0,1,'done',-3,4);mk('partner',2,1,'doing',1,2);mk('partner',3,1,'todo',6);
+ mk('ambassador',0,2,'doing',3,1);mk('community',2,2,'todo',0,2);mk('referral',0,2,'review',1,4);
+ mk('content',0,3,'done',-1,4);mk('content',1,3,'doing',2,2);mk('content',2,3,'todo',4);
+ mk('calling',0,4,'todo',0);mk('calling',1,4,'doing',-2,2);mk('calling',2,4,'review',1,4);
+ (DB.tasks.find(t=>t.title.startsWith('Send 30'))||{updates:[]}).updates.push({by:'Priya Sharma',t:'Shortlisted 22 colleges so far — Thane and Kalyan done.',at:new Date(Date.now()-3600e3*5).toISOString()});
+ act('Demo team and tasks loaded');save();location.hash='#dashboard';render();toast('Demo data loaded');
+}
+
+render();
+</script>
+</body>
+</html>
